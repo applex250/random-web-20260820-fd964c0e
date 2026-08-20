@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>NEON DRIFT — 随机网页</title>
+<meta name="color-scheme" content="dark light">
+<style>
+  :root{--bg:#0a0f1e;--bg2:#0f1a33;--card:#111d3a;--line:rgba(255,255,255,.08);--text:#eaf0ff;--muted:#9fb0d6;--accent:#6ee7ff;--accent2:#a78bfa;--ok:#34d399}
+  *{box-sizing:border-box} html,body{margin:0;background:radial-gradient(1200px 600px at 20% -10%, rgba(110,231,255,.18), transparent 60%), radial-gradient(1000px 500px at 90% 0%, rgba(167,139,250,.18), transparent 60%), linear-gradient(180deg,var(--bg),#070a14);color:var(--text);font:16px/1.6 ui-sans-system, -apple-system, Segoe UI, Roboto, Helvetica, Arial}
+  a{color:var(--accent);text-decoration:none} a:hover{opacity:.9}
+  .wrap{max-width:1080px;margin:0 auto;padding:28px 20px 40px}
+  header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 16px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.04);backdrop-filter: blur(8px);position:sticky;top:14px;z-index:10}
+  .brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.04em}
+  .logo{width:36px;height:36px;border-radius:10px;background:conic-gradient(from 180deg, var(--accent), var(--accent2), var(--accent));display:grid;place-items:center;color:#06101a;font-weight:900}
+  .nav{display:flex;gap:10px;flex-wrap:wrap}
+  .pill{padding:8px 12px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--text);font-size:14px}
+  .pill.primary{background:linear-gradient(135deg, var(--accent), var(--accent2));color:#06101a;border-color:transparent;font-weight:700}
+  .hero{display:grid;grid-template-columns:1.25fr .9fr;gap:18px;margin-top:18px}
+  @media (max-width:860px){ .hero{grid-template-columns:1fr} header{position:static} }
+  .card{border:1px solid var(--line);border-radius:18px;background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));padding:18px}
+  h1{margin:6px 0 8px;font-size:34px;line-height:1.15;letter-spacing:.02em}
+  h1 span{background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{color:var(--muted)}
+  .cta{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+  .btn{padding:11px 14px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--text);cursor:pointer}
+  .btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#06101a;border-color:transparent;font-weight:800}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
+  @media (max-width:860px){ .grid{grid-template-columns:1fr} }
+  .stat{display:flex;align-items:baseline;gap:8px}
+  .stat b{font-size:22px}
+  .kpi{font-size:12px;letter-spacing:.08em;color:var(--muted);text-transform:uppercase}
+  canvas{width:100%;height:220px;border-radius:14px;background:radial-gradient(400px 200px at 30% 20%, rgba(110,231,255,.2), transparent 60%), linear-gradient(180deg, #0b1430, #0a1026);border:1px solid var(--line);display:block}
+  .list{display:grid;gap:10px}
+  .item{display:flex;gap:12px;align-items:center;padding:12px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.04)}
+  .dot{width:10px;height:10px;border-radius:50%;background:var(--ok);box-shadow:0 0 12px var(--ok)}
+  footer{margin-top:18px;padding:16px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.04);color:var(--muted);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  code{padding:2px 6px;border-radius:6px;background:rgba(255,255,255,.08);border:1px solid var(--line);font-size:13px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand"><div class="logo">◈</div> NEON DRIFT <span style="color:var(--muted);font-weight:600">/ 随机网页演示</span></div>
+    <nav class="nav">
+      <a class="pill" href="#features">特性</a>
+      <a class="pill" href="#canvas">动效</a>
+      <a class="pill primary" href="#deploy">已上线 Pages</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="card">
+      <div class="kpi">RANDOM WEB · BUILT ON GITHUB PAGES</div>
+      <h1>随机生成的 <span>赛博极简</span> 着陆页</h1>
+      <p class="sub">这是一个由脚本随机生成的静态网页示例：含响应式布局、Canvas 粒子动效、交互按钮与部署信息卡片。刷新会产生不同的粒子与渐变细节。</p>
+      <div class="cta">
+        <button class="btn primary" id="btn-shuffle">🎲 随机重绘</button>
+        <button class="btn" id="btn-copy">复制本页链接</button>
+        <a class="btn" href="https://github.com/applex250" target="_blank" rel="noreferrer">GitHub @applex250</a>
+      </div>
+      <div class="grid" style="margin-top:16px">
+        <div class="card" style="padding:14px"><div class="kpi">构建</div><div class="stat"><b>Static</b> <span class="sub">HTML/CSS/JS</span></div><div class="sub" style="font-size:13px">零依赖，秒开</div></div>
+        <div class="card" style="padding:14px"><div class="kpi">托管</div><div class="stat"><b>GitHub Pages</b> <span class="sub">gh-pages 分支</span></div><div class="sub" style="font-size:13px">自动发布</div></div>
+        <div class="card" style="padding:14px"><div class="kpi">主题</div><div class="stat"><b id="theme-name">Neon Drift</b> <span class="sub">随机种子</span></div><div class="sub" style="font-size:13px" id="seed-label"></div></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="kpi">LIVE CANVAS</div>
+      <canvas id="c" width="640" height="360" aria-label="粒子动效"></canvas>
+      <div class="list" style="margin-top:12px">
+        <div class="item"><span class="dot"></span><div><b>交互：</b><span class="sub">鼠标悬浮吸引粒子，点击散开</span></div></div>
+        <div class="item"><span class="dot" style="background:var(--accent);box-shadow:0 0 12px var(--accent)"></span><div><b>性能：</b><span class="sub">纯 Canvas，无外部库</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="features" class="grid">
+    <div class="card"><h3 style="margin:4px 0 6px">⚡ 极速加载</h3><p class="sub">单文件自包含，首屏 &lt; 50KB，适合 Pages 直出。</p><code>index.html → gh-pages → Pages</code></div>
+    <div class="card"><h3 style="margin:4px 0 6px">🎨 随机美学</h3><p class="sub">每次加载随机色相与粒子参数，呈现不同氛围。</p><code>seed = Math.random()</code></div>
+    <div class="card"><h3 style="margin:4px 0 6px">🔗 可分享</h3><p class="sub">静态托管，链接即内容，便于演示与收藏。</p><code>https://applex250.github.io/&lt;repo&gt;/</code></div>
+  </section>
+
+  <section id="deploy" class="card" style="margin-top:14px">
+    <div class="kpi">DEPLOY INFO</div>
+    <div style="display:grid;grid-template-columns:1.2fr .8fr;gap:14px;margin-top:8px">
+      <div class="sub" style="font-size:14px">
+        <div>仓库：<code id="repo-label">—</code></div>
+        <div>分支：<code>gh-pages</code>（Pages 源）</div>
+        <div>本地目录：<code id="local-label">—</code></div>
+        <div style="margin-top:8px">若页面未立即出现，请等待 1-2 分钟后刷新（Pages 构建中）。</div>
+      </div>
+      <div class="card" style="padding:12px;background:rgba(110,231,255,.08)">
+        <div class="kpi">状态</div>
+        <div style="font-weight:800;color:var(--ok)">● 已通过脚本自动部署</div>
+        <div class="sub" style="font-size:13px" id="time-label"></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>© <span id="year"></span> Random Web · Built by 小吴 for 老板</span>
+    <span>.\u200Brandom-web · <a href="#">回到顶部</a></span>
+  </footer>
+</div>
+
+<script>
+const c = document.getElementById('c');
+const ctx = c.getContext('2d');
+const seed = Math.random();
+const hue = Math.floor(190 + seed*60); // 190~250
+document.getElementById('seed-label').textContent = 'seed ' + seed.toFixed(4) + ' · hue ' + hue;
+document.getElementById('theme-name').textContent = ['Neon Drift','Aurora Grid','Noir Pulse','Prism Bay'][Math.floor(seed*4)];
+document.getElementById('time-label').textContent = '生成时间：' + new Date().toLocaleString();
+document.getElementById('year').textContent = new Date().getFullYear();
+document.getElementById('repo-label').textContent = location.pathname.split('/').filter(Boolean)[0] || '(本地预览)';
+document.getElementById('local-label').textContent = location.hostname.includes('github.io') ? location.href : '本地文件预览';
+
+let W, H, dpr;
+function resize(){
+  dpr = Math.min(2, window.devicePixelRatio||1);
+  const rect = c.getBoundingClientRect();
+  W = Math.floor(rect.width * dpr); H = Math.floor(rect.height * dpr);
+  c.width = W; c.height = H;
+}
+addEventListener('resize', resize); resize();
+
+const N = 70;
+let pts = Array.from({length:N}, ()=>({
+  x: Math.random()*W, y: Math.random()*H,
+  vx: (Math.random()-.5)*0.7*dpr, vy: (Math.random()-.5)*0.7*dpr,
+  r: (1.2 + Math.random()*1.8)*dpr
+}));
+let mouse = {x: W/2, y: H/2, active:false, burst:0};
+c.addEventListener('mousemove', e=>{ const r=c.getBoundingClientRect(); mouse.x=(e.clientX-r.left)*dpr; mouse.y=(e.clientY-r.top)*dpr; mouse.active=true; });
+c.addEventListener('mouseleave', ()=> mouse.active=false);
+c.addEventListener('click', ()=> mouse.burst=18);
+
+function step(){
+  ctx.clearRect(0,0,W,H);
+  // bg grid
+  ctx.strokeStyle = 'rgba(255,255,255,.06)'; ctx.lineWidth = 1*dpr;
+  const stepG = 28*dpr;
+  for(let x=0;x<W;x+=stepG){ ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,H); ctx.stroke(); }
+  for(let y=0;y<H;y+=stepG){ ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(W,y); ctx.stroke(); }
+
+  for(const p of pts){
+    if(mouse.active){
+      const dx = mouse.x - p.x, dy = mouse.y - p.y, d = Math.hypot(dx,dy) || 1;
+      const f = Math.min(0.06, 220*dpr / (d*d));
+      p.vx += dx/d * f; p.vy += dy/d * f;
+    }
+    if(mouse.burst>0){
+      const dx = p.x - mouse.x, dy = p.y - mouse.y, d = Math.hypot(dx,dy) || 1;
+      p.vx += dx/d * 0.35; p.vy += dy/d * 0.35;
+    }
+    p.x += p.vx; p.y += p.vy;
+    p.vx *= 0.995; p.vy *= 0.995;
+    if(p.x<0||p.x>W) p.vx*=-1;
+    if(p.y<0||p.y>H) p.vy*=-1;
+  }
+  if(mouse.burst>0) mouse.burst--;
+
+  // connections
+  for(let i=0;i<N;i++) for(let j=i+1;j<N;j++){
+    const a=pts[i], b=pts[j], d=Math.hypot(a.x-b.x, a.y-b.y);
+    if(d < 110*dpr){
+      ctx.strokeStyle = `hsla(${hue}, 90%, 65%, ${0.18*(1-d/(110*dpr))})`;
+      ctx.lineWidth = 1*dpr; ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.stroke();
+    }
+  }
+  // dots
+  for(const p of pts){
+    ctx.fillStyle = `hsla(${hue}, 95%, 68%, .95)`;
+    ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2); ctx.fill();
+  }
+  requestAnimationFrame(step);
+}
+requestAnimationFrame(step);
+
+document.getElementById('btn-shuffle').onclick = ()=> location.reload();
+document.getElementById('btn-copy').onclick = async ()=>{
+  try{ await navigator.clipboard.writeText(location.href); alert('已复制链接：\n'+location.href); }catch{ prompt('复制链接', location.href); }
+};
+</script>
+</body>
+</html>
