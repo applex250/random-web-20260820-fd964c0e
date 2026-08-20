@@ -35,9 +35,9 @@ a{color:inherit;text-decoration:none}
 .display{font-family:"Montserrat",system-ui,sans-serif;letter-spacing:-.03em}
 /* global blurred particle bg — covers whole page */
 .page-bg{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
-.page-bg canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:auto;display:block}
+.page-bg canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;display:block}
 .page-bg .glow{position:absolute;filter:blur(80px);pointer-events:none}
-main, header, footer{position:relative;z-index:1}
+header, section, footer, main{position:relative;z-index:1}
 .ds-header-wrapper{position:fixed;top:0;left:0;right:0;z-index:50;width:min(100% - 32px,var(--max));margin:0 auto;padding:14px 0 0}
 .ds-header-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:7px 10px 7px 14px;border-radius:999px;position:relative;border:1px solid transparent}
 .ds-header-bar:before{content:"";position:absolute;inset:-1px;border-radius:inherit;background:var(--surface);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--border);opacity:0;visibility:hidden;transition:opacity .35s;pointer-events:none;z-index:-1}
