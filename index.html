@@ -29,9 +29,15 @@
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 html,body{margin:0;background:var(--bg);color:var(--text);font-family:"DM Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased;transition:background .35s,color .35s}
+body{position:relative}
 a{color:inherit;text-decoration:none}
 .mono{font-family:"Fragment Mono",monospace}
 .display{font-family:"Montserrat",system-ui,sans-serif;letter-spacing:-.03em}
+/* global blurred particle bg — covers whole page */
+.page-bg{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.page-bg canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:auto;display:block}
+.page-bg .glow{position:absolute;filter:blur(80px);pointer-events:none}
+main, header, footer{position:relative;z-index:1}
 .ds-header-wrapper{position:fixed;top:0;left:0;right:0;z-index:50;width:min(100% - 32px,var(--max));margin:0 auto;padding:14px 0 0}
 .ds-header-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:7px 10px 7px 14px;border-radius:999px;position:relative;border:1px solid transparent}
 .ds-header-bar:before{content:"";position:absolute;inset:-1px;border-radius:inherit;background:var(--surface);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--border);opacity:0;visibility:hidden;transition:opacity .35s;pointer-events:none;z-index:-1}
@@ -47,14 +53,12 @@ a{color:inherit;text-decoration:none}
 .theme-btn:hover{filter:brightness(1.05)}
 .ds-container{width:min(100% - 40px,var(--max));margin:0 auto}
 @media(min-width:768px){.ds-container{width:min(100% - 80px,var(--max))}}
-.hero{position:relative;overflow:hidden;padding:168px 0 96px;isolation:isolate}
-.hero-bg{position:absolute;inset:0;pointer-events:none;z-index:0}
-.hero-bg canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:auto;display:block;z-index:1}
-.glow{position:absolute;filter:blur(80px);pointer-events:none;z-index:0}
-.glow-a{left:10%;bottom:-90px;width:520px;height:520px;background:radial-gradient(circle,#1A3870 0%,transparent 70%);opacity:.75}
-.glow-b{left:50%;bottom:-60px;transform:translateX(-50%);width:760px;height:420px;background:radial-gradient(ellipse at center,#2D5F9E 0%,#1A3870 40%,transparent 70%);filter:blur(100px);opacity:.38}
-.glow-c{right:10%;bottom:-80px;width:420px;height:420px;background:radial-gradient(circle,#4A8AC4 0%,transparent 70%);opacity:.14;filter:blur(60px)}
-.hero-inner{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;text-align:center}
+.hero{position:relative;padding:168px 0 96px}
+.glow-a{left:8%;top:22%;width:620px;height:620px;background:radial-gradient(circle,#1A3870 0%,transparent 70%);opacity:.45}
+.glow-b{left:50%;top:8%;transform:translateX(-50%);width:900px;height:600px;background:radial-gradient(ellipse at center,#2D5F9E 0%,#1A3870 40%,transparent 70%);filter:blur(100px);opacity:.28}
+.glow-c{right:6%;top:48%;width:520px;height:520px;background:radial-gradient(circle,#4A8AC4 0%,transparent 70%);opacity:.12;filter:blur(60px)}
+.glow-d{left:12%;bottom:8%;width:680px;height:480px;background:radial-gradient(ellipse at center,#1e3a62 0%,transparent 70%);opacity:.22;filter:blur(90px)}
+.hero-inner{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center}
 .eyebrow{display:inline-flex;align-items:center;gap:8px;padding:5px 12px;border-radius:999px;background:hsla(0,0%,100%,.06);border:1px solid hsla(0,0%,100%,.07);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--desc)}
 .eyebrow i{width:5px;height:5px;border-radius:50%;background:var(--brand);box-shadow:0 0 10px var(--brand);animation:breath 2.6s ease-in-out infinite}
 @keyframes breath{0%,100%{opacity:.6;transform:scale(1)}50%{opacity:1;transform:scale(1.2)}}
@@ -101,13 +105,13 @@ footer{padding:36px 0 40px;color:var(--muted);font-size:11.5px;font-family:"Frag
 </style>
 </head>
 <body>
+<div class="page-bg" aria-hidden="true"><canvas id="hero-particles"></canvas><div class="glow glow-a"></div><div class="glow glow-b"></div><div class="glow glow-c"></div><div class="glow glow-d"></div></div>
 <header class="ds-header-wrapper"><div class="ds-header-bar" id="hbar">
   <a class="brand" href="#"><span class="brand-mark">◈</span> <span class="display">NEON HARNESS</span></a>
   <nav class="nav"><a href="#about">关于</a><a href="#games">游戏</a><button class="theme-btn" id="theme-btn" aria-label="切换黑白主题">○ 浅色</button></nav>
 </div></header>
 
 <section class="hero">
-  <div class="hero-bg"><canvas id="hero-particles"></canvas><div class="glow glow-a"></div><div class="glow glow-b"></div><div class="glow glow-c"></div></div>
   <div class="ds-container hero-inner">
     <div class="enter"><span class="eyebrow"><i></i> Harness</span></div>
     <h1 class="hero-title display enter2">一切皆<br><em>可交互</em></h1>
@@ -217,22 +221,21 @@ document.getElementById('year').textContent=new Date().getFullYear();
 document.getElementById('repo-label').textContent=location.pathname.split('/').filter(Boolean)[0]||'local';
 document.getElementById('btn-shuffle').onclick=()=>location.reload();
 const hp=document.getElementById('hero-particles');const hctx=hp.getContext('2d');
-let W,H,dpr;function rh(){const r=hp.getBoundingClientRect();dpr=Math.min(2,devicePixelRatio||1);W=Math.floor(r.width*dpr);H=Math.floor(r.height*dpr);hp.width=W;hp.height=H;}
-function init(){hp.style.width='100%';hp.style.height='100%';rh();}init();addEventListener('resize',rh);
-let pts=Array.from({length:72},()=>({x:Math.random()*900,y:Math.random()*420,vx:(Math.random()-.5)*0.5,vy:(Math.random()-.5)*0.5,r:1.2+Math.random()*1.4}));
+let W,H,dpr;function rh(){dpr=Math.min(2,devicePixelRatio||1);W=Math.floor(innerWidth*dpr);H=Math.floor(innerHeight*dpr);hp.width=W;hp.height=H;hp.style.width=innerWidth+'px';hp.style.height=innerHeight+'px';}
+rh();addEventListener('resize',rh);
+let pts=Array.from({length:84},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*0.5,vy:(Math.random()-.5)*0.5,r:1+Math.random()*1.3}));
 let mouse={x:W/2,y:H/2,active:false,burst:0,down:false};
 function updateMouse(e){
-  const r=hp.getBoundingClientRect();mouse.x=Math.max(0,Math.min(W,(e.clientX-r.left)*dpr));mouse.y=Math.max(0,Math.min(H,(e.clientY-r.top)*dpr));mouse.active=true;
+  mouse.x=Math.max(0,Math.min(W,e.clientX*dpr));mouse.y=Math.max(0,Math.min(H,e.clientY*dpr));mouse.active=true;
 }
-const heroEl=document.querySelector('.hero');
-heroEl.addEventListener('mousemove',updateMouse);
-heroEl.addEventListener('touchmove',e=>{const t=e.touches[0]; if(!t) return; const r=hp.getBoundingClientRect();mouse.x=(t.clientX-r.left)*dpr;mouse.y=(t.clientY-r.top)*dpr;mouse.active=true;},{passive:true});
-heroEl.addEventListener('mouseleave',()=>{mouse.active=false;mouse.down=false;});
-heroEl.addEventListener('touchend',()=>{mouse.active=false;mouse.down=false;});
-heroEl.addEventListener('mousedown',e=>{updateMouse(e);mouse.down=true;mouse.burst=20;});
-heroEl.addEventListener('mouseup',()=>mouse.down=false);
-heroEl.addEventListener('click',e=>{updateMouse(e);mouse.burst=22;});
-heroEl.addEventListener('touchstart',e=>{const t=e.touches[0]; if(!t) return; const r=hp.getBoundingClientRect();mouse.x=(t.clientX-r.left)*dpr;mouse.y=(t.clientY-r.top)*dpr;mouse.active=true;mouse.burst=22;},{passive:true});
+addEventListener('mousemove',updateMouse);
+addEventListener('touchmove',e=>{const t=e.touches[0]; if(!t) return; mouse.x=t.clientX*dpr;mouse.y=t.clientY*dpr;mouse.active=true;},{passive:true});
+addEventListener('mouseleave',()=>{mouse.active=false;mouse.down=false;});
+addEventListener('touchend',()=>{mouse.active=false;mouse.down=false;});
+addEventListener('mousedown',e=>{updateMouse(e);mouse.down=true;mouse.burst=20;});
+addEventListener('mouseup',()=>mouse.down=false);
+addEventListener('click',e=>{mouse.x=e.clientX*dpr;mouse.y=e.clientY*dpr;mouse.burst=22;});
+addEventListener('touchstart',e=>{const t=e.touches[0]; if(!t) return; mouse.x=t.clientX*dpr;mouse.y=t.clientY*dpr;mouse.active=true;mouse.burst=22;},{passive:true});
 function step(){
  hctx.clearRect(0,0,W,H);
  // pointer halo
