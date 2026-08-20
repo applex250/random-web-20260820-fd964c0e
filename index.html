@@ -1,421 +1,399 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="dark">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>NEON DRIFT — 随机网页 · 含小游戏</title>
-<meta name="color-scheme" content="dark light">
+<title>NEON HARNESS — 呼吸感 · 粒子 · 小游戏</title>
+<meta name="color-scheme" content="dark">
+<!-- Fonts: Montserrat + DM Sans + Fragment Mono + Host Grotesk (like Harness) -->
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fragment+Mono&family=Host+Grotesk:wght@400;500;600&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-  :root{--bg:#0a0f1e;--bg2:#0f1a33;--card:#111d3a;--line:rgba(255,255,255,.08);--text:#eaf0ff;--muted:#9fb0d6;--accent:#6ee7ff;--accent2:#a78bfa;--ok:#34d399;--warn:#fbbf24}
-  *{box-sizing:border-box} html,body{margin:0;background:radial-gradient(1200px 600px at 20% -10%, rgba(110,231,255,.18), transparent 60%), radial-gradient(1000px 500px at 90% 0%, rgba(167,139,250,.18), transparent 60%), linear-gradient(180deg,var(--bg),#070a14);color:var(--text);font:16px/1.6 ui-sans-system, -apple-system, Segoe UI, Roboto, Helvetica, Arial}
-  a{color:var(--accent);text-decoration:none} a:hover{opacity:.9}
-  .wrap{max-width:1080px;margin:0 auto;padding:28px 20px 40px}
-  header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 16px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.04);backdrop-filter: blur(8px);position:sticky;top:14px;z-index:10}
-  .brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.04em}
-  .logo{width:36px;height:36px;border-radius:10px;background:conic-gradient(from 180deg, var(--accent), var(--accent2), var(--accent));display:grid;place-items:center;color:#06101a;font-weight:900}
-  .nav{display:flex;gap:8px;flex-wrap:wrap}
-  .pill{padding:8px 12px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--text);font-size:14px}
-  .pill.primary{background:linear-gradient(135deg, var(--accent), var(--accent2));color:#06101a;border-color:transparent;font-weight:700}
-  .hero{display:grid;grid-template-columns:1.25fr .9fr;gap:18px;margin-top:18px}
-  @media (max-width:860px){ .hero{grid-template-columns:1fr} header{position:static} }
-  .card{border:1px solid var(--line);border-radius:18px;background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));padding:18px}
-  h1{margin:6px 0 8px;font-size:34px;line-height:1.15;letter-spacing:.02em}
-  h1 span{background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
-  .sub{color:var(--muted)}
-  .cta{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
-  .btn{padding:11px 14px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--text);cursor:pointer}
-  .btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#06101a;border-color:transparent;font-weight:800}
-  .btn:active{transform:translateY(1px)}
-  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
-  @media (max-width:860px){ .grid{grid-template-columns:1fr} }
-  .stat{display:flex;align-items:baseline;gap:8px}
-  .stat b{font-size:22px}
-  .kpi{font-size:12px;letter-spacing:.08em;color:var(--muted);text-transform:uppercase}
-  canvas{width:100%;height:220px;border-radius:14px;background:radial-gradient(400px 200px at 30% 20%, rgba(110,231,255,.2), transparent 60%), linear-gradient(180deg, #0b1430, #0a1026);border:1px solid var(--line);display:block}
-  .list{display:grid;gap:10px}
-  .item{display:flex;gap:12px;align-items:center;padding:12px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.04)}
-  .dot{width:10px;height:10px;border-radius:50%;background:var(--ok);box-shadow:0 0 12px var(--ok)}
-  footer{margin-top:18px;padding:16px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.04);color:var(--muted);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-  code{padding:2px 6px;border-radius:6px;background:rgba(255,255,255,.08);border:1px solid var(--line);font-size:13px}
-  /* games */
-  .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 14px}
-  .tab{padding:10px 14px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--text);cursor:pointer;font-weight:800;font-size:14px}
-  .tab.active{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#06101a;border-color:transparent}
-  .game-panel{display:none}
-  .game-panel.active{display:block}
-  .game-wrap{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02))}
-  .game-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 12px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.04)}
-  .score{font-weight:900}
-  .gcanvas{width:100%;height:360px;background:radial-gradient(600px 300px at 20% 10%, rgba(110,231,255,.14), transparent 60%), linear-gradient(180deg,#0b1430,#0a1026);display:block;border:0;border-radius:0}
-  .controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-  .kbd{padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:rgba(255,255,255,.08);font-size:12px}
-  /* memory grid */
-  .mem-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:12px}
-  @media (max-width:520px){ .mem-grid{grid-template-columns:repeat(4,1fr);gap:8px} }
-  .mem-card{aspect-ratio:1;border-radius:14px;border:1px solid var(--line);background:linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.03));display:grid;place-items:center;font-size:26px;cursor:pointer;user-select:none;transition:transform .12s}
-  .mem-card:active{transform:scale(.98)}
-  .mem-card.open{background:linear-gradient(135deg, rgba(110,231,255,.22), rgba(167,139,250,.22));border-color:rgba(110,231,255,.5)}
-  .mem-card.matched{background:linear-gradient(135deg, rgba(52,211,153,.28), rgba(110,231,255,.18));border-color:rgba(52,211,153,.6)}
-  .hint{font-size:13px;color:var(--muted)}
+:root{
+  --ds-bg:#0a0a0a;
+  --ds-text:#ffffff;
+  --ds-text-sec:hsla(0,0%,100%,.8);
+  --ds-text-desc:hsla(0,0%,100%,.5);
+  --ds-brand:#6799fe;
+  --ds-brand-soft:#3a65c2;
+  --ds-surface-1:hsla(0,0%,100%,.06);
+  --ds-surface-2:hsla(0,0%,100%,.04);
+  --ds-surface-3:hsla(0,0%,100%,.03);
+  --ds-border:hsla(0,0%,100%,.08);
+  --ds-border-strong:hsla(0,0%,100%,.14);
+  --ds-blur:12px;
+  --ds-radius-pill:999px;
+  --ds-radius-card:20px;
+  --ds-radius-panel:14px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+html,body{margin:0;background:var(--ds-bg);color:var(--ds-text);font-family:"DM Sans",system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial,"Noto Sans SC","PingFang SC",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.mono{font-family:"Fragment Mono",ui-monospace,Menlo,Consolas,monospace}
+.display{font-family:"Montserrat","Host Grotesk",system-ui,sans-serif;letter-spacing:-.02em}
+
+/* header — Harness style */
+.ds-header-wrapper{position:fixed;top:0;left:0;right:0;z-index:50;width:min(100% - 32px,1140px);margin:0 auto;padding:10px 0 0}
+.ds-header-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 auto;padding:8px 10px 8px 14px;border-radius:var(--ds-radius-pill);position:relative;border:1px solid transparent;background:transparent;transition:border-color .3s}
+.ds-header-bar:before{content:"";position:absolute;inset:-1px;border-radius:inherit;background:hsla(0,0%,100%,.08);backdrop-filter:blur(var(--ds-blur));-webkit-backdrop-filter:blur(var(--ds-blur));border:1px solid var(--ds-border);opacity:0;visibility:hidden;transition:opacity .35s;pointer-events:none;z-index:-1}
+.ds-header-bar.is-scrolled:before{opacity:1;visibility:visible}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.02em}
+.brand-mark{width:26px;height:26px;border-radius:8px;background:radial-gradient(60% 60% at 30% 20%, #7aa7ff, #1a3870);border:1px solid hsla(0,0%,100%,.14);display:grid;place-items:center;font-size:12px}
+.nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.nav a{font-size:13px;color:var(--ds-text-desc);padding:8px 12px;border-radius:999px;border:1px solid transparent;transition:.2s}
+.nav a:hover{color:var(--ds-text);background:var(--ds-surface-1);border-color:var(--ds-border)}
+.nav a.primary{background:#fff;color:#0a0a0a;border-color:transparent;font-weight:600}
+.nav a.primary:hover{background:#f0f3ff}
+
+/* container */
+.ds-container{width:min(100% - 32px,1140px);margin:0 auto}
+@media(min-width:768px){ .ds-container{width:min(100% - 64px,1140px)} }
+
+/* hero */
+.hero{position:relative;overflow:hidden;padding:110px 0 40px;min-height:560px}
+.hero-bg{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.hero-bg canvas{position:absolute;inset:0;width:100%;height:100%}
+.glow{position:absolute;filter:blur(80px);opacity:.9;pointer-events:none}
+.glow-a{left:8%;bottom:-90px;width:520px;height:520px;background:radial-gradient(circle, #1A3870 0%, transparent 70%)}
+.glow-b{left:50%;bottom:-60px;transform:translateX(-50%);width:760px;height:420px;background:radial-gradient(ellipse at center, #2D5F9E 0%, #1A3870 40%, transparent 70%);filter:blur(100px);opacity:.5}
+.glow-c{right:8%;bottom:-80px;width:420px;height:420px;background:radial-gradient(circle, #4A8AC4 0%, #2D5F9E 30%, transparent 70%);opacity:.22;filter:blur(60px)}
+.hero-inner{position:relative;z-index:1}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:4px 10px;border-radius:999px;background:hsla(0,0%,100%,.06);border:1px solid hsla(0,0%,100%,.08);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ds-text-desc);backdrop-filter:blur(8px)}
+.eyebrow i{width:6px;height:6px;border-radius:50%;background:var(--ds-brand);box-shadow:0 0 12px var(--ds-brand);display:inline-block;animation:breath 2.2s ease-in-out infinite}
+@keyframes breath{0%,100%{opacity:.7;transform:scale(1)}50%{opacity:1;transform:scale(1.25)}}
+.hero-title{margin:18px 0 12px;font-size:42px;line-height:1.05;font-weight:500;letter-spacing:-.03em;max-width:760px}
+@media(min-width:768px){ .hero-title{font-size:56px} }
+.hero-title em{font-style:normal;background:linear-gradient(180deg, #fff 45%, #8fb0ff 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-sub{max-width:680px;color:var(--ds-text-desc);font-size:16px;line-height:1.8}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.btn{appearance:none;border-radius:999px;padding:12px 18px;font-size:14px;font-weight:500;cursor:pointer;border:1px solid var(--ds-border);transition:.25s;display:inline-flex;align-items:center;gap:8px}
+.btn-primary{background:#fff;color:#0a0a0a;border-color:transparent}
+.btn-primary:hover{transform:translateY(-1px);box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.btn-ghost{background:var(--ds-surface-1);color:#fff;border-color:hsla(0,0%,100%,.14);backdrop-filter:blur(12px)}
+.btn-ghost:hover{background:hsla(0,0%,100%,.1);border-color:hsla(0,0%,100%,.22)}
+.mini{font-size:12px;color:var(--ds-text-desc)}
+.mini code{background:hsla(0,0%,100%,.08);border:1px solid hsla(0,0%,100%,.08);padding:2px 6px;border-radius:6px;color:var(--ds-text)}
+
+/* enter animation like Harness */
+.enter{animation:ds-enter .8s ease-out both}
+.enter2{animation:ds-enter .8s .12s ease-out both}
+.enter3{animation:ds-enter .8s .22s ease-out both}
+@keyframes ds-enter{from{opacity:0;transform:translateY(14px);filter:blur(6px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
+
+/* cards */
+.card{background:var(--ds-surface-1);border:1px solid var(--ds-border);border-radius:var(--ds-radius-card);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.card-pad{padding:18px}
+.grid3{display:grid;grid-template-columns:1fr;gap:14px;margin-top:18px}
+@media(min-width:860px){ .grid3{grid-template-columns:repeat(3,1fr)} }
+.kpi{font-family:"Fragment Mono",monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ds-text-desc)}
+.card h3{margin:8px 0 6px;font-size:16px;font-weight:600}
+.card p{margin:0;color:var(--ds-text-desc);font-size:14px;line-height:1.7}
+
+/* game area — Harness surface */
+.section-title{font-size:26px;font-weight:500;letter-spacing:-.02em}
+@media(min-width:768px){ .section-title{font-size:30px} }
+.tabs{display:flex;gap:8px;flex-wrap:wrap;padding:4px;background:hsla(0,0%,100%,.06);border:1px solid hsla(0,0%,100%,.08);border-radius:999px;width:fit-content;margin:12px 0}
+.tab{appearance:none;border:0;background:transparent;color:var(--ds-text-desc);padding:8px 14px;border-radius:999px;font-size:13px;font-weight:500;cursor:pointer;transition:.2s}
+.tab.active{background:#fff;color:#0a0a0a;box-shadow:0 2px 10px rgba(0,0,0,.2)}
+.game-shell{border:1px solid var(--ds-border);border-radius:18px;overflow:hidden;background:hsla(0,0%,100%,.03);backdrop-filter:blur(12px)}
+.game-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 14px;border-bottom:1px solid var(--ds-border);background:hsla(0,0%,100%,.02)}
+.score{font-weight:600}
+.hint{color:var(--ds-text-desc);font-size:12px}
+.gcanvas{width:100%;height:360px;display:block;background:transparent}
+.controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.kbd{padding:6px 8px;border-radius:8px;border:1px solid hsla(0,0%,100%,.12);background:hsla(0,0%,100%,.06);font-size:12px;color:var(--ds-text-desc);font-family:"Fragment Mono",monospace}
+
+/* memory */
+.mem-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:14px}
+.mem-card{aspect-ratio:1;border-radius:14px;border:1px solid var(--ds-border);background:hsla(0,0%,100%,.04);display:grid;place-items:center;font-size:26px;cursor:pointer;user-select:none;transition:transform .12s, border-color .2s, background .2s;color:var(--ds-text)}
+.mem-card:active{transform:scale(.98)}
+.mem-card.open{background:hsla(217,100%,68%,.14);border-color:hsla(217,100%,68%,.45)}
+.mem-card.matched{background:hsla(150,60%,45%,.18);border-color:hsla(150,60%,45%,.5)}
+
+/* subtle divider */
+.divider{height:1px;background:var(--ds-border);margin:28px 0}
+
+/* footer */
+footer{padding:18px 0 28px;color:var(--ds-text-desc);font-size:13px}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <div class="brand"><div class="logo">◈</div> NEON DRIFT <span style="color:var(--muted);font-weight:600">/ 随机网页＋小游戏</span></div>
+
+<header class="ds-header-wrapper">
+  <div class="ds-header-bar" id="hbar">
+    <a class="brand" href="#"><span class="brand-mark">◈</span> <span class="display">NEON HARNESS</span> <span style="font-weight:400;color:var(--ds-text-desc)">/ 随机网页</span></a>
     <nav class="nav">
-      <a class="pill" href="#features">特性</a>
-      <a class="pill" href="#games">小游戏</a>
-      <a class="pill" href="#canvas">动效</a>
-      <a class="pill primary" href="#deploy">已上线 Pages</a>
+      <a href="#features">特性</a>
+      <a href="#games">小游戏</a>
+      <a href="#deploy" class="primary">已上线 Pages</a>
     </nav>
-  </header>
+  </div>
+</header>
 
-  <section class="hero">
-    <div class="card">
-      <div class="kpi">RANDOM WEB · BUILT ON GITHUB PAGES</div>
-      <h1>随机生成的 <span>赛博极简</span> 着陆页</h1>
-      <p class="sub">新增 3 款零依赖小游戏：霓虹贪吃蛇、记忆翻牌、30秒打靶。全部纯前端、可离线玩，刷新会产生不同的粒子与渐变细节。</p>
-      <div class="cta">
-        <button class="btn primary" id="btn-shuffle">🎲 随机重绘</button>
-        <button class="btn" id="btn-copy">复制本页链接</button>
-        <a class="btn" href="#games">🎮 去玩游戏 ↓</a>
-      </div>
-      <div class="grid" style="margin-top:16px">
-        <div class="card" style="padding:14px"><div class="kpi">构建</div><div class="stat"><b>Static</b> <span class="sub">HTML/CSS/JS</span></div><div class="sub" style="font-size:13px">零依赖，秒开</div></div>
-        <div class="card" style="padding:14px"><div class="kpi">托管</div><div class="stat"><b>GitHub Pages</b> <span class="sub">gh-pages 分支</span></div><div class="sub" style="font-size:13px">自动发布</div></div>
-        <div class="card" style="padding:14px"><div class="kpi">主题</div><div class="stat"><b id="theme-name">Neon Drift</b> <span class="sub">随机种子</span></div><div class="sub" style="font-size:13px" id="seed-label"></div></div>
-      </div>
+<section class="hero">
+  <div class="hero-bg" aria-hidden="true">
+    <canvas id="hero-particles"></canvas>
+    <div class="glow glow-a"></div>
+    <div class="glow glow-b"></div>
+    <div class="glow glow-c"></div>
+    <!-- soft mask like Harness -->
+    <div style="position:absolute;inset:0;background:linear-gradient(180deg, transparent 0%, transparent 60%, var(--ds-bg) 92%);"></div>
+  </div>
+  <div class="ds-container hero-inner">
+    <div class="enter">
+      <span class="eyebrow"><i></i> DeepSeek Harness 审美 · 呼吸感 · 粒子交互</span>
     </div>
-    <div class="card" id="canvas">
-      <div class="kpi">LIVE CANVAS</div>
-      <canvas id="c" width="640" height="360" aria-label="粒子动效"></canvas>
-      <div class="list" style="margin-top:12px">
-        <div class="item"><span class="dot"></span><div><b>交互：</b><span class="sub">鼠标悬浮吸引粒子，点击散开</span></div></div>
-        <div class="item"><span class="dot" style="background:var(--accent);box-shadow:0 0 12px var(--accent)"></span><div><b>性能：</b><span class="sub">纯 Canvas，无外部库</span></div></div>
-      </div>
+    <h1 class="hero-title display enter2">一切皆 <em>可交互</em>，<br>运行有迹可循</h1>
+    <p class="hero-sub enter3">复刻 Harness 的暗色基调、细腻玻璃与缓慢呼吸动效：大标题用 Montserrat，说明用 DM Sans，数据用 Fragment Mono。背景是低对比度粒子网与三重径向光晕，交互轻、呼吸慢。</p>
+    <div class="cta-row enter3">
+      <a class="btn btn-primary" href="#games">▶ 去玩小游戏</a>
+      <button class="btn btn-ghost" id="btn-shuffle">🎲 随机重绘粒子</button>
+      <button class="btn btn-ghost" id="btn-copy">复制链接</button>
     </div>
-  </section>
-
-  <section id="features" class="grid">
-    <div class="card"><h3 style="margin:4px 0 6px">⚡ 极速加载</h3><p class="sub">单文件自包含，首屏 &lt; 50KB，适合 Pages 直出。</p><code>index.html → gh-pages → Pages</code></div>
-    <div class="card"><h3 style="margin:4px 0 6px">🎨 随机美学</h3><p class="sub">每次加载随机色相与粒子参数，呈现不同氛围。</p><code>seed = Math.random()</code></div>
-    <div class="card"><h3 style="margin:4px 0 6px">🔗 可分享</h3><p class="sub">静态托管，链接即内容，便于演示与收藏。</p><code>https://applex250.github.io/&lt;repo&gt;/</code></div>
-  </section>
-
-  <!-- GAMES -->
-  <section id="games" class="card" style="margin-top:14px">
-    <div class="kpi">ARCADE · 3 GAMES · 纯前端</div>
-    <h2 style="margin:6px 0 4px">🎮 小游戏合集 <span style="background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent">点开即玩</span></h2>
-    <p class="sub" style="margin:0">支持键盘与触屏。分数记录在本地（localStorage），可反复挑战。</p>
-    <div class="tabs">
-      <button class="tab active" data-tab="snake">🐍 霓虹贪吃蛇</button>
-      <button class="tab" data-tab="memory">🃏 记忆翻牌</button>
-      <button class="tab" data-tab="aim">🎯 30秒打靶</button>
+    <div class="mini enter3" style="margin-top:12px">
+      <span id="seed-label" class="mono"></span> · <span id="theme-label"></span> · <span id="time-label"></span>
     </div>
 
-    <!-- Snake -->
-    <div class="game-panel active" id="panel-snake">
-      <div class="game-wrap">
-        <div class="game-head">
-          <div><span class="score" id="snake-score">分数 0</span> <span class="hint" id="snake-best"></span> <span class="hint">· 最高分本地保存</span></div>
-          <div class="controls">
-            <button class="btn primary" id="snake-start">开始 / 重来</button>
-            <button class="btn" id="snake-pause">暂停</button>
-            <span class="kbd">方向键 / WASD</span><span class="kbd">触屏点按方向</span>
-          </div>
-        </div>
-        <canvas id="g-snake" class="gcanvas" width="720" height="360"></canvas>
-        <div style="display:flex;gap:8px;justify-content:center;padding:10px;flex-wrap:wrap">
-          <button class="btn" data-dir="up">↑</button>
-          <button class="btn" data-dir="left">←</button>
-          <button class="btn" data-dir="down">↓</button>
-          <button class="btn" data-dir="right">→</button>
-          <span class="hint">手机用按钮控制，电脑用键盘</span>
-        </div>
+    <div class="grid3 enter3" id="features">
+      <div class="card card-pad">
+        <div class="kpi">Cordis Kernel</div>
+        <h3>极简玻璃 · 慢呼吸</h3>
+        <p>卡片仅 6% 白 + 12px blur，边框 8% 白；标题进入带 6px blur → 清晰，呼吸点 2.2s 循环。</p>
+        <div style="margin-top:10px" class="mini"><code class="mono">backdrop-filter: blur(12px)</code></div>
+      </div>
+      <div class="card card-pad">
+        <div class="kpi">Capabilities as Plugins</div>
+        <h3>粒子网 · 鼠标引力</h3>
+        <p>全屏 Canvas 粒子，悬浮轻引力、点击散开；网格与连线均为低对比度，保持 Harness 的克制感。</p>
+        <div style="margin-top:10px" class="mini"><code class="mono">hsla(217, 90%, 68%, .14)</code></div>
+      </div>
+      <div class="card card-pad">
+        <div class="kpi">Compose in Configuration</div>
+        <h3>字体系统 · 留白</h3>
+        <p>标题 Montserrat / Host Grotesk，正文 DM Sans，等宽 Fragment Mono；大留白、低饱和蓝。</p>
+        <div style="margin-top:10px" class="mini"><code class="mono">tracking: -0.03em</code></div>
       </div>
     </div>
+  </div>
+</section>
 
-    <!-- Memory -->
-    <div class="game-panel" id="panel-memory">
-      <div class="game-wrap">
-        <div class="game-head">
-          <div><span class="score" id="mem-score">步数 0</span> <span class="hint" id="mem-best"></span> <span class="hint" id="mem-time">· 用时 0s</span></div>
-          <div class="controls">
-            <button class="btn primary" id="mem-restart">重开一局</button>
-            <span class="hint">翻开两张相同即消除，全部消除获胜</span>
-          </div>
-        </div>
-        <div class="mem-grid" id="mem-grid"></div>
+<section class="ds-container" id="games">
+  <div class="display section-title">小游戏合集 <span style="color:var(--ds-text-desc);font-weight:400">· 点开即玩</span></div>
+  <p style="margin:6px 0 0;color:var(--ds-text-desc)">三款零依赖游戏已重做为 Harness 风格：圆角、玻璃、药丸切换、柔和阴影。</p>
+  <div class="tabs" role="tablist">
+    <button class="tab active" data-tab="snake" role="tab" aria-selected="true">🐍 贪吃蛇</button>
+    <button class="tab" data-tab="memory" role="tab">🃏 翻牌</button>
+    <button class="tab" data-tab="aim" role="tab">🎯 打靶 30″</button>
+  </div>
+
+  <div class="game-shell" id="panel-snake">
+    <div class="game-head">
+      <div><span class="score" id="snake-score">分数 0</span> <span class="hint" id="snake-best"></span> <span class="hint">· 最高分本地保存</span></div>
+      <div class="controls">
+        <button class="btn btn-primary" id="snake-start" style="padding:8px 14px">开始 / 重来</button>
+        <button class="btn btn-ghost" id="snake-pause" style="padding:8px 14px">暂停</button>
+        <span class="kbd">方向键 / WASD</span>
       </div>
     </div>
+    <canvas id="g-snake" class="gcanvas" width="1120" height="360"></canvas>
+    <div style="display:flex;gap:8px;justify-content:center;padding:10px;flex-wrap:wrap;border-top:1px solid var(--ds-border);background:hsla(0,0%,100%,.02)">
+      <button class="btn btn-ghost" data-dir="up">↑</button>
+      <button class="btn btn-ghost" data-dir="left">←</button>
+      <button class="btn btn-ghost" data-dir="down">↓</button>
+      <button class="btn btn-ghost" data-dir="right">→</button>
+      <span class="hint">手机用按钮，电脑用键盘；空格暂停</span>
+    </div>
+  </div>
 
-    <!-- Aim -->
-    <div class="game-panel" id="panel-aim">
-      <div class="game-wrap">
-        <div class="game-head">
-          <div><span class="score" id="aim-score">得分 0</span> <span class="hint" id="aim-time">· 剩余 30s</span> <span class="hint" id="aim-best"></span></div>
-          <div class="controls">
-            <button class="btn primary" id="aim-start">开始 30秒</button>
-            <span class="hint">点击/触摸靶心，越小分越高</span>
-          </div>
-        </div>
-        <canvas id="g-aim" class="gcanvas" width="720" height="360"></canvas>
+  <div class="game-shell" id="panel-memory" style="display:none">
+    <div class="game-head">
+      <div><span class="score" id="mem-score">步数 0</span> <span class="hint" id="mem-best"></span> <span class="hint" id="mem-time">· 用时 0s</span></div>
+      <div class="controls"><button class="btn btn-primary" id="mem-restart" style="padding:8px 14px">重开一局</button><span class="hint">翻开两张相同即消除</span></div>
+    </div>
+    <div class="mem-grid" id="mem-grid"></div>
+  </div>
+
+  <div class="game-shell" id="panel-aim" style="display:none">
+    <div class="game-head">
+      <div><span class="score" id="aim-score">得分 0</span> <span class="hint" id="aim-time">· 剩余 30s</span> <span class="hint" id="aim-best"></span></div>
+      <div class="controls"><button class="btn btn-primary" id="aim-start" style="padding:8px 14px">开始 30秒</button><span class="hint">点击/触摸靶心，越小分越高</span></div>
+    </div>
+    <canvas id="g-aim" class="gcanvas" width="1120" height="360"></canvas>
+  </div>
+</section>
+
+<section class="ds-container" id="deploy" style="margin-top:22px">
+  <div class="card card-pad" style="display:grid;grid-template-columns:1.2fr .8fr;gap:16px">
+    <div>
+      <div class="kpi">Deploy Info</div>
+      <div style="margin-top:8px;color:var(--ds-text-desc);font-size:14px;line-height:1.8">
+        <div>仓库：<code class="mono" id="repo-label">—</code></div>
+        <div>分支：<code class="mono">gh-pages</code>（Pages 源）</div>
+        <div>本地：<code class="mono" id="local-label">—</code></div>
+        <div style="margin-top:8px" class="hint">若刚推送未出现，请 1-2 分钟后刷新（Pages 构建中）。</div>
       </div>
     </div>
-  </section>
-
-  <section id="deploy" class="card" style="margin-top:14px">
-    <div class="kpi">DEPLOY INFO</div>
-    <div style="display:grid;grid-template-columns:1.2fr .8fr;gap:14px;margin-top:8px">
-      <div class="sub" style="font-size:14px">
-        <div>仓库：<code id="repo-label">—</code></div>
-        <div>分支：<code>gh-pages</code>（Pages 源）</div>
-        <div>本地目录：<code id="local-label">—</code></div>
-        <div style="margin-top:8px">若页面未立即出现，请等待 1-2 分钟后刷新（Pages 构建中）。</div>
-      </div>
-      <div class="card" style="padding:12px;background:rgba(110,231,255,.08)">
-        <div class="kpi">状态</div>
-        <div style="font-weight:800;color:var(--ok)">● 已通过脚本自动部署（含小游戏）</div>
-        <div class="sub" style="font-size:13px" id="time-label"></div>
-      </div>
+    <div class="card" style="padding:14px;background:hsla(217,60%,50%,.08);border-color:hsla(217,60%,50%,.18)">
+      <div class="kpi">Status</div>
+      <div style="font-weight:600;margin-top:6px">● 已按 Harness 风格重制并自动部署</div>
+      <div class="hint" id="time-label2" style="margin-top:6px"></div>
     </div>
-  </section>
-
-  <footer>
-    <span>© <span id="year"></span> Random Web · Built by 小吴 for 老板</span>
-    <span>random-web · <a href="#">回到顶部</a> · <a href="#games">小游戏</a></span>
+  </div>
+  <div class="divider"></div>
+  <footer style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap">
+    <span>© <span id="year"></span> NEON HARNESS · Built by 小吴 for 老板 · <span class="mono" style="color:var(--ds-text-desc)">Harness 审美复刻</span></span>
+    <span><a href="#">回到顶部</a> · <a href="#games">小游戏</a> · <a href="https://github.com/applex250" target="_blank" rel="noreferrer">GitHub @applex250</a></span>
   </footer>
-</div>
+</section>
 
 <script>
-// ----- header / particles -----
-const c = document.getElementById('c');
-const ctx = c.getContext('2d');
-const seed = Math.random();
-const hue = Math.floor(190 + seed*60);
-document.getElementById('seed-label').textContent = 'seed ' + seed.toFixed(4) + ' · hue ' + hue;
-document.getElementById('theme-name').textContent = ['Neon Drift','Aurora Grid','Noir Pulse','Prism Bay'][Math.floor(seed*4)];
-document.getElementById('time-label').textContent = '生成时间：' + new Date().toLocaleString();
-document.getElementById('year').textContent = new Date().getFullYear();
-document.getElementById('repo-label').textContent = location.pathname.split('/').filter(Boolean)[0] || '(本地预览)';
-document.getElementById('local-label').textContent = location.hostname.includes('github.io') ? location.href : '本地文件预览';
-let W, H, dpr;
-function resize(){
-  dpr = Math.min(2, window.devicePixelRatio||1);
-  const rect = c.getBoundingClientRect();
-  W = Math.floor(rect.width * dpr); H = Math.floor(rect.height * dpr);
-  c.width = W; c.height = H;
-}
-addEventListener('resize', resize); resize();
-const N = 70;
-let pts = Array.from({length:N}, ()=>({
-  x: Math.random()*W, y: Math.random()*H,
-  vx: (Math.random()-.5)*0.7*dpr, vy: (Math.random()-.5)*0.7*dpr,
-  r: (1.2 + Math.random()*1.8)*dpr
-}));
-let mouse = {x: W/2, y: H/2, active:false, burst:0};
-c.addEventListener('mousemove', e=>{ const r=c.getBoundingClientRect(); mouse.x=(e.clientX-r.left)*dpr; mouse.y=(e.clientY-r.top)*dpr; mouse.active=true; });
-c.addEventListener('mouseleave', ()=> mouse.active=false);
-c.addEventListener('click', ()=> mouse.burst=18);
-function step(){
-  ctx.clearRect(0,0,W,H);
-  ctx.strokeStyle = 'rgba(255,255,255,.06)'; ctx.lineWidth = 1*dpr;
-  const stepG = 28*dpr;
-  for(let x=0;x<W;x+=stepG){ ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,H); ctx.stroke(); }
-  for(let y=0;y<H;y+=stepG){ ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(W,y); ctx.stroke(); }
+// header scroll glass
+const hbar=document.getElementById('hbar');
+addEventListener('scroll', ()=>{ if(scrollY>10) hbar.classList.add('is-scrolled'); else hbar.classList.remove('is-scrolled'); }, {passive:true});
+
+// meta
+const seed=Math.random();
+const hue=217;
+document.getElementById('seed-label').textContent='seed '+seed.toFixed(4);
+document.getElementById('theme-label').textContent=['Harness Drift','Harness Noir','Harness Glow'][Math.floor(seed*3)];
+const nowStr=new Date().toLocaleString(); 
+document.getElementById('time-label').textContent='生成 '+nowStr;
+document.getElementById('time-label2').textContent='生成 '+nowStr;
+document.getElementById('year').textContent=new Date().getFullYear();
+document.getElementById('repo-label').textContent=location.pathname.split('/').filter(Boolean)[0]||'(本地预览)';
+document.getElementById('local-label').textContent=location.hostname.includes('github.io')?location.href:'本地文件预览';
+document.getElementById('btn-shuffle').onclick=()=>location.reload();
+document.getElementById('btn-copy').onclick=async()=>{ try{await navigator.clipboard.writeText(location.href); alert('已复制：\n'+location.href);}catch{prompt('复制链接',location.href)} };
+
+// hero particles — low-contrast Harness style
+const hp=document.getElementById('hero-particles');
+const hctx=hp.getContext('2d');
+let W,H,dpr;
+function rh(){ const r=hp.getBoundingClientRect(); dpr=Math.min(2,devicePixelRatio||1); W=Math.floor(r.width*dpr); H=Math.floor(r.height*dpr); hp.width=W; hp.height=H; }
+function initSize(){ hp.style.width='100%'; hp.style.height='100%'; rh(); }
+initSize(); addEventListener('resize', rh);
+let pts=Array.from({length:64},()=>({x:Math.random()*800, y:Math.random()*400, vx:(Math.random()-.5)*0.5, vy:(Math.random()-.5)*0.5, r:(1.1+Math.random()*1.4)}));
+function ensurePts(){ pts.forEach(p=>{ if(p.x>W) p.x=W*Math.random(); if(p.y>H) p.y=H*Math.random(); }); }
+let mouse={x:W/2,y:H/2,active:false,burst:0};
+hp.addEventListener('mousemove',e=>{ const r=hp.getBoundingClientRect(); mouse.x=(e.clientX-r.left)*dpr; mouse.y=(e.clientY-r.top)*dpr; mouse.active=true; });
+hp.addEventListener('mouseleave',()=>mouse.active=false);
+hp.addEventListener('click',()=>mouse.burst=16);
+function stepH(){
+  ensurePts();
+  hctx.clearRect(0,0,W,H);
+  // subtle grid
+  hctx.strokeStyle='rgba(255,255,255,.035)'; hctx.lineWidth=1*dpr;
+  const g=32*dpr;
+  for(let x=0;x<W;x+=g){ hctx.beginPath(); hctx.moveTo(x,0); hctx.lineTo(x,H); hctx.stroke(); }
+  for(let y=0;y<H;y+=g){ hctx.beginPath(); hctx.moveTo(0,y); hctx.lineTo(W,y); hctx.stroke(); }
   for(const p of pts){
     if(mouse.active){
-      const dx = mouse.x - p.x, dy = mouse.y - p.y, d = Math.hypot(dx,dy) || 1;
-      const f = Math.min(0.06, 220*dpr / (d*d));
-      p.vx += dx/d * f; p.vy += dy/d * f;
+      const dx=mouse.x-p.x, dy=mouse.y-p.y, d=Math.hypot(dx,dy)||1;
+      const f=Math.min(0.05, 200*dpr/(d*d));
+      p.vx+=dx/d*f; p.vy+=dy/d*f;
     }
     if(mouse.burst>0){
-      const dx = p.x - mouse.x, dy = p.y - mouse.y, d = Math.hypot(dx,dy) || 1;
-      p.vx += dx/d * 0.35; p.vy += dy/d * 0.35;
+      const dx=p.x-mouse.x, dy=p.y-mouse.y, d=Math.hypot(dx,dy)||1;
+      p.vx+=dx/d*0.28; p.vy+=dy/d*0.28;
     }
-    p.x += p.vx; p.y += p.vy;
-    p.vx *= 0.995; p.vy *= 0.995;
+    p.x+=p.vx*dpr*0.6; p.y+=p.vy*dpr*0.6;
+    p.vx*=0.995; p.vy*=0.995;
     if(p.x<0||p.x>W) p.vx*=-1;
     if(p.y<0||p.y>H) p.vy*=-1;
   }
   if(mouse.burst>0) mouse.burst--;
-  for(let i=0;i<N;i++) for(let j=i+1;j<N;j++){
-    const a=pts[i], b=pts[j], d=Math.hypot(a.x-b.x, a.y-b.y);
-    if(d < 110*dpr){
-      ctx.strokeStyle = `hsla(${hue}, 90%, 65%, ${0.18*(1-d/(110*dpr))})`;
-      ctx.lineWidth = 1*dpr; ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.stroke();
+  for(let i=0;i<pts.length;i++) for(let j=i+1;j<pts.length;j++){
+    const a=pts[i], b=pts[j], d=Math.hypot(a.x-b.x,a.y-b.y);
+    if(d<120*dpr){
+      hctx.strokeStyle=`hsla(217, 90%, 68%, ${0.14*(1-d/(120*dpr))})`;
+      hctx.lineWidth=1*dpr; hctx.beginPath(); hctx.moveTo(a.x,a.y); hctx.lineTo(b.x,b.y); hctx.stroke();
     }
   }
   for(const p of pts){
-    ctx.fillStyle = `hsla(${hue}, 95%, 68%, .95)`;
-    ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2); ctx.fill();
+    hctx.fillStyle='hsla(217, 88%, 72%, .9)';
+    hctx.beginPath(); hctx.arc(p.x,p.y,p.r*dpr,0,Math.PI*2); hctx.fill();
   }
-  requestAnimationFrame(step);
+  requestAnimationFrame(stepH);
 }
-requestAnimationFrame(step);
-document.getElementById('btn-shuffle').onclick = ()=> location.reload();
-document.getElementById('btn-copy').onclick = async ()=>{
-  try{ await navigator.clipboard.writeText(location.href); alert('已复制链接：\n'+location.href); }catch{ prompt('复制链接', location.href); }
-};
+requestAnimationFrame(stepH);
 
-// ----- tabs -----
-document.querySelectorAll('.tab').forEach(b=>{
-  b.addEventListener('click', ()=>{
-    document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
-    b.classList.add('active');
-    document.querySelectorAll('.game-panel').forEach(p=>p.classList.remove('active'));
-    document.getElementById('panel-'+b.dataset.tab).classList.add('active');
-  });
-});
+// tabs logic
+const tabs=document.querySelectorAll('.tab');
+const panels={snake:document.getElementById('panel-snake'), memory:document.getElementById('panel-memory'), aim:document.getElementById('panel-aim')};
+tabs.forEach(t=>t.addEventListener('click',()=>{
+  tabs.forEach(x=>x.classList.remove('active'));
+  t.classList.add('active');
+  Object.values(panels).forEach(p=>p.style.display='none');
+  panels[t.dataset.tab].style.display='block';
+  if(t.dataset.tab==='snake') resizeSnake();
+  if(t.dataset.tab==='aim') resizeAim();
+}));
 
-// ----- Snake -----
+// Snake — Harness palette
+let snakeRaf, snakeTimer;
 (() => {
-  const canvas = document.getElementById('g-snake');
-  const sCtx = canvas.getContext('2d');
-  const scoreEl = document.getElementById('snake-score');
-  const bestEl = document.getElementById('snake-best');
-  const cols = 30, rows = 15;
-  let snake, dir, ndir, food, score, best, timer, tickMs, paused, over;
-
-  function loadBest(){ best = parseInt(localStorage.getItem('neon-snake-best')||'0',10); bestEl.textContent = best? `· 最高 ${best}`: '';}
+  const canvas=document.getElementById('g-snake');
+  const sctx=canvas.getContext('2d');
+  const scoreEl=document.getElementById('snake-score');
+  const bestEl=document.getElementById('snake-best');
+  const cols=30, rows=15;
+  let snake, dir, ndir, food, score, best, tickMs, paused, over;
+  function loadBest(){ best=parseInt(localStorage.getItem('neon-snake-best')||'0',10); bestEl.textContent=best?`· 最高 ${best}`:''; }
   function saveBest(){ if(score>best){ best=score; localStorage.setItem('neon-snake-best', best); loadBest(); } }
-  function cellSize(){ return {w: canvas.width/cols, h: canvas.height/rows}; }
-
-  function reset(){
-    snake = [{x:8,y:7},{x:7,y:7},{x:6,y:7}];
-    dir = {x:1,y:0}; ndir={x:1,y:0};
-    score=0; tickMs=110; paused=false; over=false;
-    placeFood(); updateScore();
-  }
-  function placeFood(){
-    while(true){
-      const f={x:Math.floor(Math.random()*cols), y:Math.floor(Math.random()*rows)};
-      if(!snake.some(s=>s.x===f.x&&s.y===f.y)){ food=f; break; }
-    }
-  }
-  function updateScore(){ scoreEl.textContent = `分数 ${score}`; }
-
-  function stepSnake(){
-    if(paused||over) return;
-    dir=ndir;
-    const head={x:snake[0].x+dir.x, y:snake[0].y+dir.y};
-    // wrap
-    if(head.x<0) head.x=cols-1; if(head.x>=cols) head.x=0;
-    if(head.y<0) head.y=rows-1; if(head.y>=rows) head.y=0;
-    if(snake.some(s=>s.x===head.x&&s.y===head.y)){ over=true; saveBest(); draw(); return; }
-    snake.unshift(head);
-    if(head.x===food.x && head.y===food.y){ score+=10; if(tickMs>65) tickMs-=2; placeFood(); updateScore(); saveBest(); }
-    else snake.pop();
-    draw();
-  }
+  function csize(){ return {w:canvas.width/cols, h:canvas.height/rows}; }
+  function reset(){ snake=[{x:8,y:7},{x:7,y:7},{x:6,y:7}]; dir={x:1,y:0}; ndir={x:1,y:0}; score=0; tickMs=110; paused=false; over=false; placeFood(); upd(); }
+  function placeFood(){ while(true){ const f={x:Math.floor(Math.random()*cols), y:Math.floor(Math.random()*rows)}; if(!snake.some(s=>s.x===f.x&&s.y===f.y)){food=f;break;} } }
+  function upd(){ scoreEl.textContent=`分数 ${score}`; }
+  function stepS(){ if(paused||over) return; dir=ndir; const head={x:snake[0].x+dir.x, y:snake[0].y+dir.y}; if(head.x<0) head.x=cols-1; if(head.x>=cols) head.x=0; if(head.y<0) head.y=rows-1; if(head.y>=rows) head.y=0; if(snake.some(s=>s.x===head.x&&s.y===head.y)){ over=true; saveBest(); draw(); return; } snake.unshift(head); if(head.x===food.x&&head.y===food.y){ score+=10; if(tickMs>65) tickMs-=2; placeFood(); upd(); saveBest(); } else snake.pop(); draw(); }
   function draw(){
-    const {w,h}=cellSize();
-    sCtx.clearRect(0,0,canvas.width,canvas.height);
-    // grid
-    sCtx.strokeStyle='rgba(255,255,255,.06)'; sCtx.lineWidth=1;
-    for(let x=0;x<=cols;x++){ sCtx.beginPath(); sCtx.moveTo(x*w,0); sCtx.lineTo(x*w,canvas.height); sCtx.stroke(); }
-    for(let y=0;y<=rows;y++){ sCtx.beginPath(); sCtx.moveTo(0,y*h); sCtx.lineTo(canvas.width,y*h); sCtx.stroke(); }
-    // food
-    sCtx.fillStyle='#fbbf24'; sCtx.shadowColor='#fbbf24'; sCtx.shadowBlur=12;
-    sCtx.beginPath(); sCtx.arc(food.x*w+w/2, food.y*h+h/2, Math.min(w,h)*0.38, 0, Math.PI*2); sCtx.fill(); sCtx.shadowBlur=0;
-    // snake
+    const {w,h}=csize(); sctx.clearRect(0,0,canvas.width,canvas.height);
+    sctx.strokeStyle='rgba(255,255,255,.06)'; sctx.lineWidth=1;
+    for(let x=0;x<=cols;x++){ sctx.beginPath(); sctx.moveTo(x*w,0); sctx.lineTo(x*w,canvas.height); sctx.stroke(); }
+    for(let y=0;y<=rows;y++){ sctx.beginPath(); sctx.moveTo(0,y*h); sctx.lineTo(canvas.width,y*h); sctx.stroke(); }
+    sctx.fillStyle='#fbbf24'; sctx.shadowColor='#fbbf24'; sctx.shadowBlur=14; sctx.beginPath(); sctx.arc(food.x*w+w/2, food.y*h+h/2, Math.min(w,h)*0.36,0,Math.PI*2); sctx.fill(); sctx.shadowBlur=0;
     snake.forEach((s,i)=>{
-      const alpha = 1 - i*0.04; 
-      sCtx.fillStyle = i===0 ? `hsla(${hue},95%,68%,1)` : `hsla(${hue},85%,65%,${Math.max(.35,alpha)})`;
-      sCtx.shadowColor = `hsla(${hue},95%,68%,.7)`; sCtx.shadowBlur = i===0?14:0;
-      const pad = Math.min(w,h)*0.12;
-      sCtx.fillRect(s.x*w+pad, s.y*h+pad, w-pad*2, h-pad*2);
-      sCtx.shadowBlur=0;
+      const a=Math.max(.38, 1 - i*0.045);
+      sctx.fillStyle=i===0?`hsla(217,92%,68%,1)`:`hsla(217,70%,68%,${a})`;
+      sctx.shadowColor='hsla(217,92%,68%,.6)'; sctx.shadowBlur=i===0?12:0;
+      const pad=Math.min(w,h)*0.12; sctx.fillRect(s.x*w+pad, s.y*h+pad, w-pad*2, h-pad*2); sctx.shadowBlur=0;
     });
-    if(over){
-      sCtx.fillStyle='rgba(0,0,0,.55)'; sCtx.fillRect(0,0,canvas.width,canvas.height);
-      sCtx.fillStyle='#fff'; sCtx.font='bold 28px ui-sans-system'; sCtx.textAlign='center';
-      sCtx.fillText('游戏结束', canvas.width/2, canvas.height/2 - 6);
-      sCtx.font='14px ui-sans-system'; sCtx.fillStyle='#cbd5e1';
-      sCtx.fillText('按 开始/重来 再来一局', canvas.width/2, canvas.height/2 + 18);
-    } else if(paused){
-      sCtx.fillStyle='rgba(0,0,0,.45)'; sCtx.fillRect(0,0,canvas.width,canvas.height);
-      sCtx.fillStyle='#fff'; sCtx.font='bold 22px ui-sans-system'; sCtx.textAlign='center';
-      sCtx.fillText('已暂停', canvas.width/2, canvas.height/2);
-    }
+    if(over){ sctx.fillStyle='rgba(0,0,0,.55)'; sctx.fillRect(0,0,canvas.width,canvas.height); sctx.fillStyle='#fff'; sctx.font='600 26px Montserrat, sans-serif'; sctx.textAlign='center'; sctx.fillText('游戏结束', canvas.width/2, canvas.height/2-6); sctx.font='13px DM Sans, sans-serif'; sctx.fillStyle='hsla(0,0%,100%,.6)'; sctx.fillText('按 开始/重来 再来一局', canvas.width/2, canvas.height/2+16); }
+    else if(paused){ sctx.fillStyle='rgba(0,0,0,.45)'; sctx.fillRect(0,0,canvas.width,canvas.height); sctx.fillStyle='#fff'; sctx.font='600 20px Montserrat, sans-serif'; sctx.textAlign='center'; sctx.fillText('已暂停', canvas.width/2, canvas.height/2); }
   }
-  function loop(){ clearInterval(timer); timer=setInterval(stepSnake, tickMs); }
-  // controls
-  function setDir(nx,ny){
-    if(over) return;
-    if(dir.x===-nx && dir.y===-ny) return;
-    ndir={x:nx,y:ny};
-  }
-  addEventListener('keydown', e=>{
-    const k=e.key.toLowerCase();
-    if(k==='arrowup'||k==='w') setDir(0,-1);
-    if(k==='arrowdown'||k==='s') setDir(0,1);
-    if(k==='arrowleft'||k==='a') setDir(-1,0);
-    if(k==='arrowright'||k==='d') setDir(1,0);
-    if(k===' ') { paused=!paused; draw(); }
-  });
-  document.querySelectorAll('[data-dir]').forEach(btn=>{
-    btn.addEventListener('click', ()=>{
-      const d=btn.dataset.dir;
-      if(d==='up') setDir(0,-1); if(d==='down') setDir(0,1); if(d==='left') setDir(-1,0); if(d==='right') setDir(1,0);
-    });
-  });
-  document.getElementById('snake-start').addEventListener('click', ()=>{ reset(); draw(); loop(); });
-  document.getElementById('snake-pause').addEventListener('click', ()=>{ paused=!paused; draw(); });
-
-  // resize canvas to container
-  function resizeSnake(){
-    const rect=canvas.getBoundingClientRect();
-    const dpr2=Math.min(2, devicePixelRatio||1);
-    canvas.width=Math.floor(rect.width*dpr2); canvas.height=Math.floor(360*dpr2);
-    draw();
-  }
-  addEventListener('resize', resizeSnake);
-  // init
+  function loop(){ clearInterval(snakeTimer); snakeTimer=setInterval(stepS, tickMs); }
+  function setDir(nx,ny){ if(over) return; if(dir.x===-nx&&dir.y===-ny) return; ndir={x:nx,y:ny}; }
+  addEventListener('keydown',e=>{ const k=e.key.toLowerCase(); if(k==='arrowup'||k==='w') setDir(0,-1); if(k==='arrowdown'||k==='s') setDir(0,1); if(k==='arrowleft'||k==='a') setDir(-1,0); if(k==='arrowright'||k==='d') setDir(1,0); if(k===' ') {paused=!paused; draw();} });
+  document.querySelectorAll('[data-dir]').forEach(b=>b.addEventListener('click',()=>{ const d=b.dataset.dir; if(d==='up') setDir(0,-1); if(d==='down') setDir(0,1); if(d==='left') setDir(-1,0); if(d==='right') setDir(1,0); }));
+  document.getElementById('snake-start').addEventListener('click',()=>{ reset(); draw(); loop(); });
+  document.getElementById('snake-pause').addEventListener('click',()=>{ paused=!paused; draw(); });
+  window.resizeSnake=()=>{ const r=canvas.getBoundingClientRect(); const d=Math.min(2,devicePixelRatio||1); canvas.width=Math.floor(r.width*d); canvas.height=Math.floor(360*d); draw(); };
+  addEventListener('resize', ()=>resizeSnake());
   loadBest(); reset(); resizeSnake(); draw(); loop();
-  // adjust interval when speed changes
-  setInterval(()=>{ if(timer && !paused && !over){ clearInterval(timer); timer=setInterval(stepSnake, tickMs); } }, 500);
+  setInterval(()=>{ if(snakeTimer&&!paused&&!over){ clearInterval(snakeTimer); snakeTimer=setInterval(stepS, tickMs); } }, 500);
 })();
 
-// ----- Memory -----
+// Memory
 (() => {
-  const grid = document.getElementById('mem-grid');
-  const scoreEl = document.getElementById('mem-score');
-  const bestEl = document.getElementById('mem-best');
-  const timeEl = document.getElementById('mem-time');
-  const icons = ['◈','◆','●','▲','■','⬢','★','♥'];
+  const grid=document.getElementById('mem-grid');
+  const scoreEl=document.getElementById('mem-score');
+  const bestEl=document.getElementById('mem-best');
+  const timeEl=document.getElementById('mem-time');
+  const icons=['◈','◆','●','▲','■','⬢','★','♥'];
   let deck=[], open=[], matched=0, steps=0, t0=0, timer=null, best=null;
-
-  function loadBest(){
-    const b = localStorage.getItem('neon-mem-best');
-    best = b? JSON.parse(b): null;
-    bestEl.textContent = best? `· 最佳 ${best.steps}步 / ${best.time}s` : '';
-  }
-  function saveBest(){
-    const t = Math.floor((Date.now()-t0)/1000);
-    if(!best || steps<best.steps || (steps===best.steps && t<best.time)){
-      best={steps,time:t}; localStorage.setItem('neon-mem-best', JSON.stringify(best)); loadBest();
-    }
-  }
-  function shuffle(a){ for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
-
+  function loadBest(){ const b=localStorage.getItem('neon-mem-best'); best=b?JSON.parse(b):null; bestEl.textContent=best?`· 最佳 ${best.steps}步 / ${best.time}s`:''; }
+  function saveBest(){ const t=Math.floor((Date.now()-t0)/1000); if(!best||steps<best.steps||(steps===best.steps&&t<best.time)){ best={steps,time:t}; localStorage.setItem('neon-mem-best', JSON.stringify(best)); loadBest(); } }
+  function sh(a){ for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]];} return a; }
   function build(){
-    const pair = shuffle([...icons]).slice(0,8);
-    deck = shuffle([...pair, ...pair].map((v,i)=>({id:i, v})));
-    grid.innerHTML='';
-    open=[]; matched=0; steps=0; t0=Date.now();
-    scoreEl.textContent='步数 0';
-    clearInterval(timer);
-    timer=setInterval(()=>{ timeEl.textContent=`· 用时 ${Math.floor((Date.now()-t0)/1000)}s`; }, 500);
-    deck.forEach((card, idx)=>{
-      const el=document.createElement('button');
-      el.className='mem-card'; el.dataset.idx=idx; el.textContent='?';
-      el.addEventListener('click', ()=> flip(idx, el));
-      grid.appendChild(el);
+    const pair=sh([...icons]).slice(0,8);
+    deck=sh([...pair,...pair].map((v,i)=>({id:i,v})));
+    grid.innerHTML=''; open=[]; matched=0; steps=0; t0=Date.now();
+    scoreEl.textContent='步数 0'; clearInterval(timer); timer=setInterval(()=>{ timeEl.textContent=`· 用时 ${Math.floor((Date.now()-t0)/1000)}s`; },500);
+    deck.forEach((card,idx)=>{
+      const el=document.createElement('button'); el.className='mem-card'; el.textContent='?';
+      el.addEventListener('click',()=>flip(idx,el)); grid.appendChild(el);
     });
   }
-  function flip(idx, el){
+  function flip(idx,el){
     if(el.classList.contains('open')||el.classList.contains('matched')) return;
     if(open.length>=2) return;
     el.classList.add('open'); el.textContent=deck[idx].v;
@@ -423,80 +401,57 @@ document.querySelectorAll('.tab').forEach(b=>{
     if(open.length===2){
       steps++; scoreEl.textContent=`步数 ${steps}`;
       const [a,b]=open;
-      if(a.v===b.v){
-        a.el.classList.add('matched'); b.el.classList.add('matched');
-        matched+=2; open=[];
-        if(matched===deck.length){ clearInterval(timer); saveBest(); setTimeout(()=> alert(`🎉 完成！${steps}步 / ${Math.floor((Date.now()-t0)/1000)}s`), 120); }
-      } else {
-        setTimeout(()=>{ a.el.classList.remove('open'); b.el.classList.remove('open'); a.el.textContent='?'; b.el.textContent='?'; open=[]; }, 700);
-      }
+      if(a.v===b.v){ a.el.classList.add('matched'); b.el.classList.add('matched'); matched+=2; open=[]; if(matched===deck.length){ clearInterval(timer); saveBest(); setTimeout(()=>alert(`🎉 完成！${steps}步 / ${Math.floor((Date.now()-t0)/1000)}s`),120);} }
+      else setTimeout(()=>{ a.el.classList.remove('open'); b.el.classList.remove('open'); a.el.textContent='?'; b.el.textContent='?'; open=[]; },650);
     }
   }
   document.getElementById('mem-restart').addEventListener('click', build);
   loadBest(); build();
 })();
 
-// ----- Aim (30s) -----
+// Aim
 (() => {
   const canvas=document.getElementById('g-aim');
-  const aCtx=canvas.getContext('2d');
+  const actx=canvas.getContext('2d');
   const scoreEl=document.getElementById('aim-score');
   const timeEl=document.getElementById('aim-time');
   const bestEl=document.getElementById('aim-best');
-  let score=0, best=0, timeLeft=30, timer=null, raf=null, target=null, running=false;
-
-  function loadBest(){ best=parseInt(localStorage.getItem('neon-aim-best')||'0',10); bestEl.textContent = best? `· 最高 ${best}`:''; }
+  let score=0,best=0,timeLeft=30,timer=null,raf=null,target=null,running=false;
+  function loadBest(){ best=parseInt(localStorage.getItem('neon-aim-best')||'0',10); bestEl.textContent=best?`· 最高 ${best}`:''; }
   function saveBest(){ if(score>best){ best=score; localStorage.setItem('neon-aim-best', best); loadBest(); } }
-
-  function resizeAim(){
-    const rect=canvas.getBoundingClientRect();
-    const dpr2=Math.min(2, devicePixelRatio||1);
-    canvas.width=Math.floor(rect.width*dpr2); canvas.height=Math.floor(360*dpr2);
-    draw();
-  }
+  window.resizeAim=()=>{ const r=canvas.getBoundingClientRect(); const d=Math.min(2,devicePixelRatio||1); canvas.width=Math.floor(r.width*d); canvas.height=Math.floor(360*d); draw(); };
   addEventListener('resize', resizeAim);
-
   function newTarget(){
     const pad=30*(devicePixelRatio>1?2:1);
-    const r = 18 + Math.random()*28;
-    const x = pad + r + Math.random()*(canvas.width - pad*2 - r*2);
-    const y = pad + r + Math.random()*(canvas.height - pad*2 - r*2);
-    const life = 900 + Math.random()*800;
-    target={x,y,r, born: performance.now(), life, vx:(Math.random()-.5)*0.6, vy:(Math.random()-.5)*0.6};
+    const r=18+Math.random()*28;
+    const x=pad+r+Math.random()*(canvas.width-pad*2-r*2);
+    const y=pad+r+Math.random()*(canvas.height-pad*2-r*2);
+    const life=900+Math.random()*800;
+    target={x,y,r,born:performance.now(),life,vx:(Math.random()-.5)*0.6, vy:(Math.random()-.5)*0.6};
   }
   function draw(){
-    aCtx.clearRect(0,0,canvas.width,canvas.height);
-    // grid
-    aCtx.strokeStyle='rgba(255,255,255,.05)'; aCtx.lineWidth=1;
-    const step=28*(devicePixelRatio>1?2:1);
-    for(let x=0;x<canvas.width;x+=step){ aCtx.beginPath(); aCtx.moveTo(x,0); aCtx.lineTo(x,canvas.height); aCtx.stroke(); }
-    for(let y=0;y<canvas.height;y+=step){ aCtx.beginPath(); aCtx.moveTo(0,y); aCtx.lineTo(canvas.width,y); aCtx.stroke(); }
-    if(!running && score===0 && timeLeft===30){
-      aCtx.fillStyle='#cbd5e1'; aCtx.font='16px ui-sans-system'; aCtx.textAlign='center';
-      aCtx.fillText('点击 开始 30秒，连续命中靶心得分更高', canvas.width/2, canvas.height/2);
-      return;
-    }
+    actx.clearRect(0,0,canvas.width,canvas.height);
+    actx.strokeStyle='rgba(255,255,255,.05)'; actx.lineWidth=1;
+    const step=32*(devicePixelRatio>1?2:1);
+    for(let x=0;x<canvas.width;x+=step){ actx.beginPath(); actx.moveTo(x,0); actx.lineTo(x,canvas.height); actx.stroke(); }
+    for(let y=0;y<canvas.height;y+=step){ actx.beginPath(); actx.moveTo(0,y); actx.lineTo(canvas.width,y); actx.stroke(); }
+    if(!running && score===0 && timeLeft===30){ actx.fillStyle='hsla(0,0%,100%,.6)'; actx.font='14px DM Sans, sans-serif'; actx.textAlign='center'; actx.fillText('点击 开始 30秒，连续命中靶心得分更高', canvas.width/2, canvas.height/2); return; }
     if(target){
-      const t = target;
-      // move slightly
-      t.x += t.vx*(devicePixelRatio>1?2:1); t.y += t.vy*(devicePixelRatio>1?2:1);
-      if(t.x<t.r || t.x>canvas.width-t.r) t.vx*=-1;
-      if(t.y<t.r || t.y>canvas.height-t.r) t.vy*=-1;
-      // rings
-      const pulse = 0.85 + 0.15*Math.sin(performance.now()/180);
-      [t.r, t.r*0.66, t.r*0.33].forEach((rr,i)=>{
-        aCtx.beginPath(); aCtx.arc(t.x,t.y, rr*pulse, 0, Math.PI*2);
-        aCtx.fillStyle = i===2 ? '#fbbf24' : i===1 ? '#e2e8f0' : '#ef4444';
-        aCtx.fill(); aCtx.strokeStyle='rgba(0,0,0,.35)'; aCtx.lineWidth=2; aCtx.stroke();
+      target.x+=target.vx*(devicePixelRatio>1?2:1); target.y+=target.vy*(devicePixelRatio>1?2:1);
+      if(target.x<target.r||target.x>canvas.width-target.r) target.vx*=-1;
+      if(target.y<target.r||target.y>canvas.height-target.r) target.vy*=-1;
+      const pulse=0.86+0.14*Math.sin(performance.now()/180);
+      [target.r,target.r*0.66,target.r*0.33].forEach((rr,i)=>{
+        actx.beginPath(); actx.arc(target.x,target.y, rr*pulse,0,Math.PI*2);
+        actx.fillStyle=i===2?'#fbbf24':i===1?'#e6e8ea':'#ef4444'; actx.fill();
+        actx.strokeStyle='rgba(0,0,0,.35)'; actx.lineWidth=2; actx.stroke();
       });
-      aCtx.fillStyle='#0a0f1e'; aCtx.beginPath(); aCtx.arc(t.x,t.y, 4*(devicePixelRatio>1?2:1), 0, Math.PI*2); aCtx.fill();
+      actx.fillStyle='#0a0a0a'; actx.beginPath(); actx.arc(target.x,target.y,4*(devicePixelRatio>1?2:1),0,Math.PI*2); actx.fill();
     }
     if(!running && timeLeft===0){
-      aCtx.fillStyle='rgba(0,0,0,.5)'; aCtx.fillRect(0,0,canvas.width,canvas.height);
-      aCtx.fillStyle='#fff'; aCtx.font='bold 28px ui-sans-system'; aCtx.textAlign='center';
-      aCtx.fillText(`时间到！得分 ${score}`, canvas.width/2, canvas.height/2 - 6);
-      aCtx.font='14px ui-sans-system'; aCtx.fillStyle='#cbd5e1';
-      aCtx.fillText('再来一局点 开始', canvas.width/2, canvas.height/2+18);
+      actx.fillStyle='rgba(0,0,0,.55)'; actx.fillRect(0,0,canvas.width,canvas.height);
+      actx.fillStyle='#fff'; actx.font='600 26px Montserrat, sans-serif'; actx.textAlign='center'; actx.fillText(`时间到！得分 ${score}`, canvas.width/2, canvas.height/2-6);
+      actx.font='13px DM Sans, sans-serif'; actx.fillStyle='hsla(0,0%,100%,.6)'; actx.fillText('再来一局点 开始', canvas.width/2, canvas.height/2+16);
     }
   }
   function loop(){ draw(); if(running) raf=requestAnimationFrame(loop); }
@@ -504,40 +459,24 @@ document.querySelectorAll('.tab').forEach(b=>{
     score=0; timeLeft=30; running=true; newTarget();
     scoreEl.textContent=`得分 0`; timeEl.textContent=`· 剩余 30s`;
     clearInterval(timer);
-    timer=setInterval(()=>{
-      timeLeft--; timeEl.textContent=`· 剩余 ${timeLeft}s`;
-      if(timeLeft<=0){ running=false; clearInterval(timer); saveBest(); draw(); cancelAnimationFrame(raf); }
-    }, 1000);
-    // target timeout
-    const tTimer=setInterval(()=>{ if(!running){ clearInterval(tTimer); return; } if(performance.now()-target.born > target.life){ newTarget(); } }, 120);
+    timer=setInterval(()=>{ timeLeft--; timeEl.textContent=`· 剩余 ${timeLeft}s`; if(timeLeft<=0){ running=false; clearInterval(timer); saveBest(); draw(); cancelAnimationFrame(raf);} },1000);
+    const tTimer=setInterval(()=>{ if(!running){ clearInterval(tTimer); return; } if(performance.now()-target.born>target.life) newTarget(); }, 120);
     loop();
   }
-  canvas.addEventListener('click', e=>{
+  canvas.addEventListener('click',e=>{
     if(!running) return;
-    const rect=canvas.getBoundingClientRect();
-    const dpr2=Math.min(2, devicePixelRatio||1);
-    const x=(e.clientX-rect.left)*dpr2, y=(e.clientY-rect.top)*dpr2;
-    const d=Math.hypot(x-target.x, y-target.y);
-    if(d <= target.r){
-      const pts = d < target.r*0.33 ? 30 : d < target.r*0.66 ? 20 : 10;
-      score+=pts; scoreEl.textContent=`得分 ${score}`;
-      // pop effect
-      aCtx.fillStyle='rgba(251,191,36,.9)'; aCtx.beginPath(); aCtx.arc(target.x,target.y, target.r+10, 0, Math.PI*2); aCtx.fill();
-      newTarget();
-    }
+    const r=canvas.getBoundingClientRect(); const d=Math.min(2,devicePixelRatio||1);
+    const x=(e.clientX-r.left)*d, y=(e.clientY-r.top)*d;
+    const dist=Math.hypot(x-target.x, y-target.y);
+    if(dist<=target.r){ const pts=dist<target.r*0.33?30:dist<target.r*0.66?20:10; score+=pts; scoreEl.textContent=`得分 ${score}`; newTarget(); }
   });
-  canvas.addEventListener('touchstart', e=>{
-    const t=e.touches[0]; if(!t) return;
-    const rect=canvas.getBoundingClientRect();
-    const dpr2=Math.min(2, devicePixelRatio||1);
-    const x=(t.clientX-rect.left)*dpr2, y=(t.clientY-rect.top)*dpr2;
-    if(!running) return;
-    const d=Math.hypot(x-target.x, y-target.y);
-    if(d <= target.r){
-      const pts = d < target.r*0.33 ? 30 : d < target.r*0.66 ? 20 : 10;
-      score+=pts; scoreEl.textContent=`得分 ${score}`; newTarget();
-    }
-  }, {passive:true});
+  canvas.addEventListener('touchstart',e=>{
+    const t=e.touches[0]; if(!t||!running) return;
+    const r=canvas.getBoundingClientRect(); const d=Math.min(2,devicePixelRatio||1);
+    const x=(t.clientX-r.left)*d, y=(t.clientY-r.top)*d;
+    const dist=Math.hypot(x-target.x, y-target.y);
+    if(dist<=target.r){ const pts=dist<target.r*0.33?30:dist<target.r*0.66?20:10; score+=pts; scoreEl.textContent=`得分 ${score}`; newTarget(); }
+  },{passive:true});
   document.getElementById('aim-start').addEventListener('click', start);
   loadBest(); resizeAim(); draw();
 })();
