@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
 <title>NEON HARNESS</title>
-<meta name="color-scheme" content="dark">
+<meta name="color-scheme" content="dark light">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=Fragment+Mono&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -17,22 +17,34 @@
   --surface:hsla(0,0%,100%,.04);
   --max:1080px;
 }
+[data-theme="light"]{
+  --bg:#f6f7f8;
+  --text:#0a0a0a;
+  --desc:rgba(10,10,10,.56);
+  --muted:rgba(10,10,10,.32);
+  --brand:#3a65c2;
+  --border:rgba(10,10,10,.08);
+  --surface:rgba(10,10,10,.04);
+}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-html,body{margin:0;background:var(--bg);color:var(--text);font-family:"DM Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:"DM Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased;transition:background .35s,color .35s}
 a{color:inherit;text-decoration:none}
 .mono{font-family:"Fragment Mono",monospace}
 .display{font-family:"Montserrat",system-ui,sans-serif;letter-spacing:-.03em}
 .ds-header-wrapper{position:fixed;top:0;left:0;right:0;z-index:50;width:min(100% - 32px,var(--max));margin:0 auto;padding:14px 0 0}
 .ds-header-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:7px 10px 7px 14px;border-radius:999px;position:relative;border:1px solid transparent}
-.ds-header-bar:before{content:"";position:absolute;inset:-1px;border-radius:inherit;background:hsla(0,0%,100%,.06);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--border);opacity:0;visibility:hidden;transition:opacity .35s;pointer-events:none;z-index:-1}
+.ds-header-bar:before{content:"";position:absolute;inset:-1px;border-radius:inherit;background:var(--surface);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--border);opacity:0;visibility:hidden;transition:opacity .35s;pointer-events:none;z-index:-1}
 .ds-header-bar.is-scrolled:before{opacity:1;visibility:visible}
 .brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:13px;letter-spacing:-.01em}
 .brand-mark{width:22px;height:22px;border-radius:8px;background:radial-gradient(60% 60% at 30% 20%, #7aa7ff, #1a3870);display:grid;place-items:center;font-size:10px}
-.nav{display:flex;gap:6px}
+[data-theme="light"] .brand-mark{background:radial-gradient(60% 60% at 30% 20%, #8fb0ff, #dbe6ff);border:1px solid rgba(10,10,10,.08)}
+.nav{display:flex;gap:6px;align-items:center}
 .nav a{font-size:12.5px;color:var(--desc);padding:7px 12px;border-radius:999px}
-.nav a:hover{color:var(--text);background:hsla(0,0%,100%,.06)}
-.nav a.primary{background:#fff;color:#0a0a0a;font-weight:600}
+.nav a:hover{color:var(--text);background:var(--surface)}
+.nav a.primary{background:var(--text);color:var(--bg);font-weight:600}
+.theme-btn{appearance:none;border-radius:999px;padding:7px 12px;font-size:12px;font-weight:600;cursor:pointer;border:1px solid var(--border);background:var(--surface);color:var(--text);transition:.2s}
+.theme-btn:hover{filter:brightness(1.05)}
 .ds-container{width:min(100% - 40px,var(--max));margin:0 auto}
 @media(min-width:768px){.ds-container{width:min(100% - 80px,var(--max))}}
 .hero{position:relative;overflow:hidden;padding:168px 0 96px}
@@ -48,12 +60,13 @@ a{color:inherit;text-decoration:none}
 @keyframes breath{0%,100%{opacity:.6;transform:scale(1)}50%{opacity:1;transform:scale(1.2)}}
 .hero-title{margin:32px 0 0;max-width:760px;font-size:52px;line-height:1.02;font-weight:500;letter-spacing:-.04em}
 @media(min-width:768px){.hero-title{font-size:60px}}
-.hero-title em{font-style:normal;background:linear-gradient(180deg,#fff 55%,#8fb0ff 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-title em{font-style:normal;background:linear-gradient(180deg,var(--text) 55%, var(--brand) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+[data-theme="light"] .hero-title em{background:linear-gradient(180deg,#0a0a0a 55%, #3a65c2 100%);-webkit-background-clip:text;background-clip:text}
 .cta-row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:36px}
 .btn{appearance:none;border-radius:999px;padding:11px 20px;font-size:13.5px;font-weight:500;cursor:pointer;border:1px solid var(--border);transition:.2s}
-.btn-primary{background:#fff;color:#0a0a0a;border-color:transparent}
-.btn-ghost{background:hsla(0,0%,100%,.06);color:#fff;border-color:hsla(0,0%,100%,.11)}
-.btn-ghost:hover{background:hsla(0,0%,100%,.1)}
+.btn-primary{background:var(--text);color:var(--bg);border-color:transparent}
+.btn-ghost{background:var(--surface);color:var(--text);border-color:var(--border)}
+.btn-ghost:hover{background:var(--surface);filter:brightness(1.06)}
 .section{padding:96px 0}
 @media(min-width:768px){.section{padding:120px 0}}
 .section-head{text-align:center;max-width:640px;margin:0 auto 48px}
@@ -62,13 +75,13 @@ a{color:inherit;text-decoration:none}
 @media(min-width:768px){.section-title{font-size:36px}}
 .grid3{display:grid;grid-template-columns:1fr;gap:24px;text-align:left}
 @media(min-width:860px){.grid3{grid-template-columns:repeat(3,1fr)}}
-.card{background:hsla(0,0%,100%,.035);border:1px solid var(--border);border-radius:24px;padding:32px 24px;min-height:140px;display:flex;flex-direction:column;justify-content:center}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:24px;padding:32px 24px;min-height:140px;display:flex;flex-direction:column;justify-content:center}
 .card h3{margin:16px 0 0;font-size:15px;font-weight:600;letter-spacing:-.01em}
 .tabs-wrap{display:flex;justify-content:center;margin:0 0 36px}
-.tabs{display:inline-flex;gap:4px;padding:4px;background:hsla(0,0%,100%,.05);border:1px solid hsla(0,0%,100%,.06);border-radius:999px}
+.tabs{display:inline-flex;gap:4px;padding:4px;background:var(--surface);border:1px solid var(--border);border-radius:999px}
 .tab{appearance:none;border:0;background:transparent;color:var(--desc);padding:8px 18px;border-radius:999px;font-size:13px;font-weight:500;cursor:pointer}
-.tab.active{background:#fff;color:#0a0a0a}
-.game-shell{border:1px solid var(--border);border-radius:20px;overflow:hidden;background:hsla(0,0%,100%,.02)}
+.tab.active{background:var(--text);color:var(--bg)}
+.game-shell{border:1px solid var(--border);border-radius:20px;overflow:hidden;background:var(--surface)}
 .game-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--border)}
 .score{font-family:"Fragment Mono",monospace;font-size:12px;letter-spacing:.04em}
 .gcanvas{width:100%;height:360px;display:block}
@@ -90,7 +103,7 @@ footer{padding:36px 0 40px;color:var(--muted);font-size:11.5px;font-family:"Frag
 <body>
 <header class="ds-header-wrapper"><div class="ds-header-bar" id="hbar">
   <a class="brand" href="#"><span class="brand-mark">◈</span> <span class="display">NEON HARNESS</span></a>
-  <nav class="nav"><a href="#games">游戏</a><a href="#deploy" class="primary">Pages</a></nav>
+  <nav class="nav"><a href="#games">游戏</a><button class="theme-btn" id="theme-btn" aria-label="切换黑白主题">○ 浅色</button></nav>
 </div></header>
 
 <section class="hero">
@@ -158,6 +171,21 @@ footer{padding:36px 0 40px;color:var(--muted);font-size:11.5px;font-family:"Frag
 <script>
 const hbar=document.getElementById('hbar');
 addEventListener('scroll',()=>{hbar.classList.toggle('is-scrolled',scrollY>10)},{passive:true});
+const root=document.documentElement;
+const themeBtn=document.getElementById('theme-btn');
+function applyTheme(t){
+  root.setAttribute('data-theme',t);
+  document.querySelector('meta[name="color-scheme"]').setAttribute('content', t==='light'?'light':'dark');
+  themeBtn.textContent = t==='light' ? '● 深色' : '○ 浅色';
+  localStorage.setItem('neon-theme',t);
+}
+const saved=localStorage.getItem('neon-theme');
+const prefersLight=window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+applyTheme(saved || (prefersLight?'light':'dark'));
+themeBtn.addEventListener('click',()=>{
+  const cur=root.getAttribute('data-theme')==='light'?'light':'dark';
+  applyTheme(cur==='light'?'dark':'light');
+});
 document.getElementById('year').textContent=new Date().getFullYear();
 document.getElementById('repo-label').textContent=location.pathname.split('/').filter(Boolean)[0]||'local';
 document.getElementById('btn-shuffle').onclick=()=>location.reload();
