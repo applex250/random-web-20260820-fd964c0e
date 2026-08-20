@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width,initial-scale=1" />
 <title>NEON HARNESS — 呼吸感 · 粒子 · 小游戏</title>
 <meta name="color-scheme" content="dark">
-<!-- Fonts: Montserrat + DM Sans + Fragment Mono + Host Grotesk (like Harness) -->
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fragment+Mono&family=Host+Grotesk:wght@400;500;600&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -14,94 +13,98 @@
   --ds-text-sec:hsla(0,0%,100%,.8);
   --ds-text-desc:hsla(0,0%,100%,.5);
   --ds-brand:#6799fe;
-  --ds-brand-soft:#3a65c2;
   --ds-surface-1:hsla(0,0%,100%,.06);
-  --ds-surface-2:hsla(0,0%,100%,.04);
-  --ds-surface-3:hsla(0,0%,100%,.03);
+  --ds-surface-2:hsla(0,0%,100%,.03);
   --ds-border:hsla(0,0%,100%,.08);
   --ds-border-strong:hsla(0,0%,100%,.14);
   --ds-blur:12px;
   --ds-radius-pill:999px;
-  --ds-radius-card:20px;
+  --ds-radius-card:22px;
   --ds-radius-panel:14px;
+  --max:1120px;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 html,body{margin:0;background:var(--ds-bg);color:var(--ds-text);font-family:"DM Sans",system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial,"Noto Sans SC","PingFang SC",sans-serif;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
 .mono{font-family:"Fragment Mono",ui-monospace,Menlo,Consolas,monospace}
-.display{font-family:"Montserrat","Host Grotesk",system-ui,sans-serif;letter-spacing:-.02em}
+.display{font-family:"Montserrat","Host Grotesk",system-ui,sans-serif;letter-spacing:-.03em}
 
-/* header — Harness style */
-.ds-header-wrapper{position:fixed;top:0;left:0;right:0;z-index:50;width:min(100% - 32px,1140px);margin:0 auto;padding:10px 0 0}
-.ds-header-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 auto;padding:8px 10px 8px 14px;border-radius:var(--ds-radius-pill);position:relative;border:1px solid transparent;background:transparent;transition:border-color .3s}
+/* header — Harness pill */
+.ds-header-wrapper{position:fixed;top:0;left:0;right:0;z-index:50;width:min(100% - 32px, var(--max));margin:0 auto;padding:12px 0 0}
+.ds-header-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 auto;padding:7px 8px 7px 14px;border-radius:var(--ds-radius-pill);position:relative;border:1px solid transparent;background:transparent;transition:border-color .3s}
 .ds-header-bar:before{content:"";position:absolute;inset:-1px;border-radius:inherit;background:hsla(0,0%,100%,.08);backdrop-filter:blur(var(--ds-blur));-webkit-backdrop-filter:blur(var(--ds-blur));border:1px solid var(--ds-border);opacity:0;visibility:hidden;transition:opacity .35s;pointer-events:none;z-index:-1}
 .ds-header-bar.is-scrolled:before{opacity:1;visibility:visible}
-.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.02em}
-.brand-mark{width:26px;height:26px;border-radius:8px;background:radial-gradient(60% 60% at 30% 20%, #7aa7ff, #1a3870);border:1px solid hsla(0,0%,100%,.14);display:grid;place-items:center;font-size:12px}
-.nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.01em;font-size:14px}
+.brand-mark{width:24px;height:24px;border-radius:8px;background:radial-gradient(60% 60% at 30% 20%, #7aa7ff, #1a3870);border:1px solid hsla(0,0%,100%,.14);display:grid;place-items:center;font-size:11px}
+.nav{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .nav a{font-size:13px;color:var(--ds-text-desc);padding:8px 12px;border-radius:999px;border:1px solid transparent;transition:.2s}
 .nav a:hover{color:var(--ds-text);background:var(--ds-surface-1);border-color:var(--ds-border)}
 .nav a.primary{background:#fff;color:#0a0a0a;border-color:transparent;font-weight:600}
 .nav a.primary:hover{background:#f0f3ff}
 
-/* container */
-.ds-container{width:min(100% - 32px,1140px);margin:0 auto}
-@media(min-width:768px){ .ds-container{width:min(100% - 64px,1140px)} }
+/* container centered */
+.ds-container{width:min(100% - 40px, var(--max));margin:0 auto}
+@media(min-width:768px){ .ds-container{width:min(100% - 64px, var(--max))} }
 
-/* hero */
-.hero{position:relative;overflow:hidden;padding:110px 0 40px;min-height:560px}
+/* hero — centered like Harness */
+.hero{position:relative;overflow:hidden;padding:118px 0 36px;min-height:560px}
 .hero-bg{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 .hero-bg canvas{position:absolute;inset:0;width:100%;height:100%}
-.glow{position:absolute;filter:blur(80px);opacity:.9;pointer-events:none}
-.glow-a{left:8%;bottom:-90px;width:520px;height:520px;background:radial-gradient(circle, #1A3870 0%, transparent 70%)}
-.glow-b{left:50%;bottom:-60px;transform:translateX(-50%);width:760px;height:420px;background:radial-gradient(ellipse at center, #2D5F9E 0%, #1A3870 40%, transparent 70%);filter:blur(100px);opacity:.5}
-.glow-c{right:8%;bottom:-80px;width:420px;height:420px;background:radial-gradient(circle, #4A8AC4 0%, #2D5F9E 30%, transparent 70%);opacity:.22;filter:blur(60px)}
-.hero-inner{position:relative;z-index:1}
-.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:4px 10px;border-radius:999px;background:hsla(0,0%,100%,.06);border:1px solid hsla(0,0%,100%,.08);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ds-text-desc);backdrop-filter:blur(8px)}
+.glow{position:absolute;filter:blur(80px);pointer-events:none}
+.glow-a{left:10%;bottom:-90px;width:520px;height:520px;background:radial-gradient(circle, #1A3870 0%, transparent 70%);opacity:.9}
+.glow-b{left:50%;bottom:-60px;transform:translateX(-50%);width:760px;height:420px;background:radial-gradient(ellipse at center, #2D5F9E 0%, #1A3870 40%, transparent 70%);filter:blur(100px);opacity:.45}
+.glow-c{right:10%;bottom:-80px;width:420px;height:420px;background:radial-gradient(circle, #4A8AC4 0%, #2D5F9E 30%, transparent 70%);opacity:.18;filter:blur(60px)}
+.hero-inner{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;text-align:center}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:5px 11px;border-radius:999px;background:hsla(0,0%,100%,.06);border:1px solid hsla(0,0%,100%,.08);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ds-text-desc);backdrop-filter:blur(8px)}
 .eyebrow i{width:6px;height:6px;border-radius:50%;background:var(--ds-brand);box-shadow:0 0 12px var(--ds-brand);display:inline-block;animation:breath 2.2s ease-in-out infinite}
-@keyframes breath{0%,100%{opacity:.7;transform:scale(1)}50%{opacity:1;transform:scale(1.25)}}
-.hero-title{margin:18px 0 12px;font-size:42px;line-height:1.05;font-weight:500;letter-spacing:-.03em;max-width:760px}
-@media(min-width:768px){ .hero-title{font-size:56px} }
-.hero-title em{font-style:normal;background:linear-gradient(180deg, #fff 45%, #8fb0ff 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero-sub{max-width:680px;color:var(--ds-text-desc);font-size:16px;line-height:1.8}
-.cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
-.btn{appearance:none;border-radius:999px;padding:12px 18px;font-size:14px;font-weight:500;cursor:pointer;border:1px solid var(--ds-border);transition:.25s;display:inline-flex;align-items:center;gap:8px}
+@keyframes breath{0%,100%{opacity:.7;transform:scale(1)}50%{opacity:1;transform:scale(1.2)}}
+.hero-title{margin:22px 0 14px;max-width:760px;font-size:42px;line-height:1.05;font-weight:500;letter-spacing:-.03em}
+@media(min-width:768px){ .hero-title{font-size:54px;line-height:1.04} }
+.hero-title em{font-style:normal;background:linear-gradient(180deg, #fff 48%, #8fb0ff 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-sub{max-width:620px;color:var(--ds-text-desc);font-size:15.5px;line-height:1.85;margin:0}
+.cta-row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:22px}
+.btn{appearance:none;border-radius:999px;padding:11px 18px;font-size:14px;font-weight:500;cursor:pointer;border:1px solid var(--ds-border);transition:.2s;display:inline-flex;align-items:center;gap:8px}
 .btn-primary{background:#fff;color:#0a0a0a;border-color:transparent}
-.btn-primary:hover{transform:translateY(-1px);box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.btn-primary:hover{transform:translateY(-1px);box-shadow:0 8px 24px rgba(0,0,0,.28)}
 .btn-ghost{background:var(--ds-surface-1);color:#fff;border-color:hsla(0,0%,100%,.14);backdrop-filter:blur(12px)}
 .btn-ghost:hover{background:hsla(0,0%,100%,.1);border-color:hsla(0,0%,100%,.22)}
-.mini{font-size:12px;color:var(--ds-text-desc)}
+.mini{font-size:12px;color:var(--ds-text-desc);margin-top:14px}
 .mini code{background:hsla(0,0%,100%,.08);border:1px solid hsla(0,0%,100%,.08);padding:2px 6px;border-radius:6px;color:var(--ds-text)}
 
-/* enter animation like Harness */
+/* enter */
 .enter{animation:ds-enter .8s ease-out both}
 .enter2{animation:ds-enter .8s .12s ease-out both}
 .enter3{animation:ds-enter .8s .22s ease-out both}
-@keyframes ds-enter{from{opacity:0;transform:translateY(14px);filter:blur(6px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
+@keyframes ds-enter{from{opacity:0;transform:translateY(12px);filter:blur(6px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
 
-/* cards */
-.card{background:var(--ds-surface-1);border:1px solid var(--ds-border);border-radius:var(--ds-radius-card);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
-.card-pad{padding:18px}
-.grid3{display:grid;grid-template-columns:1fr;gap:14px;margin-top:18px}
+/* feature grid — equal height, Harness rhythm */
+.grid3{display:grid;grid-template-columns:1fr;gap:16px;margin-top:36px;width:100%;text-align:left}
 @media(min-width:860px){ .grid3{grid-template-columns:repeat(3,1fr)} }
-.kpi{font-family:"Fragment Mono",monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ds-text-desc)}
-.card h3{margin:8px 0 6px;font-size:16px;font-weight:600}
-.card p{margin:0;color:var(--ds-text-desc);font-size:14px;line-height:1.7}
+.card{background:var(--ds-surface-1);border:1px solid var(--ds-border);border-radius:var(--ds-radius-card);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.card-pad{padding:20px 18px;display:flex;flex-direction:column;min-height:168px}
+.kpi{font-family:"Fragment Mono",monospace;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ds-text-desc)}
+.card h3{margin:10px 0 8px;font-size:15.5px;font-weight:600;letter-spacing:-.01em;line-height:1.35}
+.card p{margin:0;color:var(--ds-text-desc);font-size:13.5px;line-height:1.75}
+.card .foot{margin-top:auto;padding-top:12px}
 
-/* game area — Harness surface */
-.section-title{font-size:26px;font-weight:500;letter-spacing:-.02em}
-@media(min-width:768px){ .section-title{font-size:30px} }
-.tabs{display:flex;gap:8px;flex-wrap:wrap;padding:4px;background:hsla(0,0%,100%,.06);border:1px solid hsla(0,0%,100%,.08);border-radius:999px;width:fit-content;margin:12px 0}
-.tab{appearance:none;border:0;background:transparent;color:var(--ds-text-desc);padding:8px 14px;border-radius:999px;font-size:13px;font-weight:500;cursor:pointer;transition:.2s}
-.tab.active{background:#fff;color:#0a0a0a;box-shadow:0 2px 10px rgba(0,0,0,.2)}
-.game-shell{border:1px solid var(--ds-border);border-radius:18px;overflow:hidden;background:hsla(0,0%,100%,.03);backdrop-filter:blur(12px)}
+/* section */
+.section{padding:28px 0}
+.section-head{max-width:720px;margin:0 auto;text-align:center;padding:0 0 14px}
+.section-title{font-size:28px;font-weight:500;letter-spacing:-.02em;line-height:1.2}
+@media(min-width:768px){ .section-title{font-size:32px} }
+.section-desc{margin:10px auto 0;max-width:640px;color:var(--ds-text-desc);font-size:14px;line-height:1.7}
+.tabs{display:inline-flex;gap:6px;flex-wrap:wrap;padding:4px;background:hsla(0,0%,100%,.06);border:1px solid hsla(0,0%,100%,.08);border-radius:999px}
+.tabs-wrap{display:flex;justify-content:center;margin:14px 0 16px}
+.tab{appearance:none;border:0;background:transparent;color:var(--ds-text-desc);padding:8px 16px;border-radius:999px;font-size:13px;font-weight:500;cursor:pointer;transition:.2s}
+.tab.active{background:#fff;color:#0a0a0a;box-shadow:0 2px 12px rgba(0,0,0,.18)}
+.game-shell{border:1px solid var(--ds-border);border-radius:18px;overflow:hidden;background:hsla(0,0%,100%,.03);backdrop-filter:blur(12px);text-align:left}
 .game-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 14px;border-bottom:1px solid var(--ds-border);background:hsla(0,0%,100%,.02)}
-.score{font-weight:600}
+.score{font-weight:600;font-size:14px}
 .hint{color:var(--ds-text-desc);font-size:12px}
 .gcanvas{width:100%;height:360px;display:block;background:transparent}
 .controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.kbd{padding:6px 8px;border-radius:8px;border:1px solid hsla(0,0%,100%,.12);background:hsla(0,0%,100%,.06);font-size:12px;color:var(--ds-text-desc);font-family:"Fragment Mono",monospace}
+.kbd{padding:5px 8px;border-radius:8px;border:1px solid hsla(0,0%,100%,.12);background:hsla(0,0%,100%,.06);font-size:11px;color:var(--ds-text-desc);font-family:"Fragment Mono",monospace}
 
 /* memory */
 .mem-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:14px}
@@ -109,12 +112,9 @@ a{color:inherit;text-decoration:none}
 .mem-card:active{transform:scale(.98)}
 .mem-card.open{background:hsla(217,100%,68%,.14);border-color:hsla(217,100%,68%,.45)}
 .mem-card.matched{background:hsla(150,60%,45%,.18);border-color:hsla(150,60%,45%,.5)}
-
-/* subtle divider */
 .divider{height:1px;background:var(--ds-border);margin:28px 0}
-
-/* footer */
 footer{padding:18px 0 28px;color:var(--ds-text-desc);font-size:13px}
+.footer-row{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
 </style>
 </head>
 <body>
@@ -136,54 +136,54 @@ footer{padding:18px 0 28px;color:var(--ds-text-desc);font-size:13px}
     <div class="glow glow-a"></div>
     <div class="glow glow-b"></div>
     <div class="glow glow-c"></div>
-    <!-- soft mask like Harness -->
-    <div style="position:absolute;inset:0;background:linear-gradient(180deg, transparent 0%, transparent 60%, var(--ds-bg) 92%);"></div>
+    <div style="position:absolute;inset:0;background:linear-gradient(180deg, transparent 0%, transparent 58%, var(--ds-bg) 92%);"></div>
   </div>
   <div class="ds-container hero-inner">
-    <div class="enter">
-      <span class="eyebrow"><i></i> DeepSeek Harness 审美 · 呼吸感 · 粒子交互</span>
-    </div>
+    <div class="enter"><span class="eyebrow"><i></i> DeepSeek Harness 审美 · 呼吸感 · 粒子交互</span></div>
     <h1 class="hero-title display enter2">一切皆 <em>可交互</em>，<br>运行有迹可循</h1>
-    <p class="hero-sub enter3">复刻 Harness 的暗色基调、细腻玻璃与缓慢呼吸动效：大标题用 Montserrat，说明用 DM Sans，数据用 Fragment Mono。背景是低对比度粒子网与三重径向光晕，交互轻、呼吸慢。</p>
+    <p class="hero-sub enter3">复刻 Harness 的居中留白与克制动效：标题 Montserrat、说明 DM Sans、数据 Fragment Mono。背景为低对比度粒子网与三重光晕，交互轻、呼吸慢、可读性优先。</p>
     <div class="cta-row enter3">
       <a class="btn btn-primary" href="#games">▶ 去玩小游戏</a>
-      <button class="btn btn-ghost" id="btn-shuffle">🎲 随机重绘粒子</button>
+      <button class="btn btn-ghost" id="btn-shuffle">🎲 随机重绘</button>
       <button class="btn btn-ghost" id="btn-copy">复制链接</button>
     </div>
-    <div class="mini enter3" style="margin-top:12px">
-      <span id="seed-label" class="mono"></span> · <span id="theme-label"></span> · <span id="time-label"></span>
-    </div>
+    <div class="mini enter3"><span id="seed-label" class="mono"></span> · <span id="theme-label"></span> · <span id="time-label"></span></div>
 
     <div class="grid3 enter3" id="features">
       <div class="card card-pad">
         <div class="kpi">Cordis Kernel</div>
         <h3>极简玻璃 · 慢呼吸</h3>
-        <p>卡片仅 6% 白 + 12px blur，边框 8% 白；标题进入带 6px blur → 清晰，呼吸点 2.2s 循环。</p>
-        <div style="margin-top:10px" class="mini"><code class="mono">backdrop-filter: blur(12px)</code></div>
+        <p>卡片 6% 白 + 12px blur，边框 8% 白；进入 6px blur → 清晰，呼吸点 2.2s 循环。</p>
+        <div class="foot mini"><code class="mono">backdrop-filter: blur(12px)</code></div>
       </div>
       <div class="card card-pad">
         <div class="kpi">Capabilities as Plugins</div>
         <h3>粒子网 · 鼠标引力</h3>
-        <p>全屏 Canvas 粒子，悬浮轻引力、点击散开；网格与连线均为低对比度，保持 Harness 的克制感。</p>
-        <div style="margin-top:10px" class="mini"><code class="mono">hsla(217, 90%, 68%, .14)</code></div>
+        <p>全屏 Canvas 粒子，悬浮轻引力、点击散开；网格与连线低对比度，保持克制感。</p>
+        <div class="foot mini"><code class="mono">hsla(217, 90%, 68%, .14)</code></div>
       </div>
       <div class="card card-pad">
         <div class="kpi">Compose in Configuration</div>
         <h3>字体系统 · 留白</h3>
-        <p>标题 Montserrat / Host Grotesk，正文 DM Sans，等宽 Fragment Mono；大留白、低饱和蓝。</p>
-        <div style="margin-top:10px" class="mini"><code class="mono">tracking: -0.03em</code></div>
+        <p>标题 -0.03em、正文 1.85 行高、版心 1120px 居中，大留白、低饱和蓝。</p>
+        <div class="foot mini"><code class="mono">max-width: 1120px</code></div>
       </div>
     </div>
   </div>
 </section>
 
-<section class="ds-container" id="games">
-  <div class="display section-title">小游戏合集 <span style="color:var(--ds-text-desc);font-weight:400">· 点开即玩</span></div>
-  <p style="margin:6px 0 0;color:var(--ds-text-desc)">三款零依赖游戏已重做为 Harness 风格：圆角、玻璃、药丸切换、柔和阴影。</p>
-  <div class="tabs" role="tablist">
-    <button class="tab active" data-tab="snake" role="tab" aria-selected="true">🐍 贪吃蛇</button>
-    <button class="tab" data-tab="memory" role="tab">🃏 翻牌</button>
-    <button class="tab" data-tab="aim" role="tab">🎯 打靶 30″</button>
+<section class="section ds-container" id="games">
+  <div class="section-head">
+    <div class="kpi">Arcade · Harness Style</div>
+    <h2 class="display section-title" style="margin:8px 0 0">小游戏合集 <span style="color:var(--ds-text-desc);font-weight:400">· 点开即玩</span></h2>
+    <p class="section-desc">三款零依赖游戏已重做为 Harness 风格：药丸切换、玻璃卡片、柔和阴影，支持键盘与触屏，分数本地保存。</p>
+  </div>
+  <div class="tabs-wrap">
+    <div class="tabs" role="tablist">
+      <button class="tab active" data-tab="snake" role="tab" aria-selected="true">🐍 贪吃蛇</button>
+      <button class="tab" data-tab="memory" role="tab">🃏 翻牌</button>
+      <button class="tab" data-tab="aim" role="tab">🎯 打靶 30″</button>
+    </div>
   </div>
 
   <div class="game-shell" id="panel-snake">
@@ -192,7 +192,7 @@ footer{padding:18px 0 28px;color:var(--ds-text-desc);font-size:13px}
       <div class="controls">
         <button class="btn btn-primary" id="snake-start" style="padding:8px 14px">开始 / 重来</button>
         <button class="btn btn-ghost" id="snake-pause" style="padding:8px 14px">暂停</button>
-        <span class="kbd">方向键 / WASD</span>
+        <span class="kbd">方向键 / WASD / 空格</span>
       </div>
     </div>
     <canvas id="g-snake" class="gcanvas" width="1120" height="360"></canvas>
@@ -201,7 +201,7 @@ footer{padding:18px 0 28px;color:var(--ds-text-desc);font-size:13px}
       <button class="btn btn-ghost" data-dir="left">←</button>
       <button class="btn btn-ghost" data-dir="down">↓</button>
       <button class="btn btn-ghost" data-dir="right">→</button>
-      <span class="hint">手机用按钮，电脑用键盘；空格暂停</span>
+      <span class="hint">手机用按钮，电脑用键盘</span>
     </div>
   </div>
 
@@ -222,11 +222,11 @@ footer{padding:18px 0 28px;color:var(--ds-text-desc);font-size:13px}
   </div>
 </section>
 
-<section class="ds-container" id="deploy" style="margin-top:22px">
-  <div class="card card-pad" style="display:grid;grid-template-columns:1.2fr .8fr;gap:16px">
+<section class="ds-container" id="deploy" style="padding:6px 0 0">
+  <div class="card card-pad" style="display:grid;grid-template-columns:1.15fr .85fr;gap:16px;align-items:start;padding:18px">
     <div>
       <div class="kpi">Deploy Info</div>
-      <div style="margin-top:8px;color:var(--ds-text-desc);font-size:14px;line-height:1.8">
+      <div style="margin-top:10px;color:var(--ds-text-desc);font-size:13.5px;line-height:1.85">
         <div>仓库：<code class="mono" id="repo-label">—</code></div>
         <div>分支：<code class="mono">gh-pages</code>（Pages 源）</div>
         <div>本地：<code class="mono" id="local-label">—</code></div>
@@ -235,28 +235,26 @@ footer{padding:18px 0 28px;color:var(--ds-text-desc);font-size:13px}
     </div>
     <div class="card" style="padding:14px;background:hsla(217,60%,50%,.08);border-color:hsla(217,60%,50%,.18)">
       <div class="kpi">Status</div>
-      <div style="font-weight:600;margin-top:6px">● 已按 Harness 风格重制并自动部署</div>
+      <div style="font-weight:600;margin-top:6px">● 已按 Harness 版式重排并部署</div>
       <div class="hint" id="time-label2" style="margin-top:6px"></div>
     </div>
   </div>
   <div class="divider"></div>
-  <footer style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap">
-    <span>© <span id="year"></span> NEON HARNESS · Built by 小吴 for 老板 · <span class="mono" style="color:var(--ds-text-desc)">Harness 审美复刻</span></span>
-    <span><a href="#">回到顶部</a> · <a href="#games">小游戏</a> · <a href="https://github.com/applex250" target="_blank" rel="noreferrer">GitHub @applex250</a></span>
+  <footer>
+    <div class="footer-row">
+      <span>© <span id="year"></span> NEON HARNESS · Built by 小吴 for 老板 · <span class="mono">Harness 审美复刻</span></span>
+      <span><a href="#">回到顶部</a> · <a href="#games">小游戏</a> · <a href="https://github.com/applex250" target="_blank" rel="noreferrer">GitHub @applex250</a></span>
+    </div>
   </footer>
 </section>
 
 <script>
-// header scroll glass
 const hbar=document.getElementById('hbar');
 addEventListener('scroll', ()=>{ if(scrollY>10) hbar.classList.add('is-scrolled'); else hbar.classList.remove('is-scrolled'); }, {passive:true});
-
-// meta
 const seed=Math.random();
-const hue=217;
 document.getElementById('seed-label').textContent='seed '+seed.toFixed(4);
 document.getElementById('theme-label').textContent=['Harness Drift','Harness Noir','Harness Glow'][Math.floor(seed*3)];
-const nowStr=new Date().toLocaleString(); 
+const nowStr=new Date().toLocaleString();
 document.getElementById('time-label').textContent='生成 '+nowStr;
 document.getElementById('time-label2').textContent='生成 '+nowStr;
 document.getElementById('year').textContent=new Date().getFullYear();
@@ -264,37 +262,32 @@ document.getElementById('repo-label').textContent=location.pathname.split('/').f
 document.getElementById('local-label').textContent=location.hostname.includes('github.io')?location.href:'本地文件预览';
 document.getElementById('btn-shuffle').onclick=()=>location.reload();
 document.getElementById('btn-copy').onclick=async()=>{ try{await navigator.clipboard.writeText(location.href); alert('已复制：\n'+location.href);}catch{prompt('复制链接',location.href)} };
-
-// hero particles — low-contrast Harness style
 const hp=document.getElementById('hero-particles');
 const hctx=hp.getContext('2d');
 let W,H,dpr;
 function rh(){ const r=hp.getBoundingClientRect(); dpr=Math.min(2,devicePixelRatio||1); W=Math.floor(r.width*dpr); H=Math.floor(r.height*dpr); hp.width=W; hp.height=H; }
 function initSize(){ hp.style.width='100%'; hp.style.height='100%'; rh(); }
 initSize(); addEventListener('resize', rh);
-let pts=Array.from({length:64},()=>({x:Math.random()*800, y:Math.random()*400, vx:(Math.random()-.5)*0.5, vy:(Math.random()-.5)*0.5, r:(1.1+Math.random()*1.4)}));
-function ensurePts(){ pts.forEach(p=>{ if(p.x>W) p.x=W*Math.random(); if(p.y>H) p.y=H*Math.random(); }); }
+let pts=Array.from({length:64},()=>({x:Math.random()*900, y:Math.random()*420, vx:(Math.random()-.5)*0.45, vy:(Math.random()-.5)*0.45, r:(1.1+Math.random()*1.4)}));
 let mouse={x:W/2,y:H/2,active:false,burst:0};
 hp.addEventListener('mousemove',e=>{ const r=hp.getBoundingClientRect(); mouse.x=(e.clientX-r.left)*dpr; mouse.y=(e.clientY-r.top)*dpr; mouse.active=true; });
 hp.addEventListener('mouseleave',()=>mouse.active=false);
 hp.addEventListener('click',()=>mouse.burst=16);
 function stepH(){
-  ensurePts();
   hctx.clearRect(0,0,W,H);
-  // subtle grid
-  hctx.strokeStyle='rgba(255,255,255,.035)'; hctx.lineWidth=1*dpr;
-  const g=32*dpr;
+  hctx.strokeStyle='rgba(255,255,255,.032)'; hctx.lineWidth=1*dpr;
+  const g=34*dpr;
   for(let x=0;x<W;x+=g){ hctx.beginPath(); hctx.moveTo(x,0); hctx.lineTo(x,H); hctx.stroke(); }
   for(let y=0;y<H;y+=g){ hctx.beginPath(); hctx.moveTo(0,y); hctx.lineTo(W,y); hctx.stroke(); }
   for(const p of pts){
     if(mouse.active){
       const dx=mouse.x-p.x, dy=mouse.y-p.y, d=Math.hypot(dx,dy)||1;
-      const f=Math.min(0.05, 200*dpr/(d*d));
+      const f=Math.min(0.045, 200*dpr/(d*d));
       p.vx+=dx/d*f; p.vy+=dy/d*f;
     }
     if(mouse.burst>0){
       const dx=p.x-mouse.x, dy=p.y-mouse.y, d=Math.hypot(dx,dy)||1;
-      p.vx+=dx/d*0.28; p.vy+=dy/d*0.28;
+      p.vx+=dx/d*0.26; p.vy+=dy/d*0.26;
     }
     p.x+=p.vx*dpr*0.6; p.y+=p.vy*dpr*0.6;
     p.vx*=0.995; p.vy*=0.995;
@@ -305,7 +298,7 @@ function stepH(){
   for(let i=0;i<pts.length;i++) for(let j=i+1;j<pts.length;j++){
     const a=pts[i], b=pts[j], d=Math.hypot(a.x-b.x,a.y-b.y);
     if(d<120*dpr){
-      hctx.strokeStyle=`hsla(217, 90%, 68%, ${0.14*(1-d/(120*dpr))})`;
+      hctx.strokeStyle=`hsla(217, 90%, 68%, ${0.13*(1-d/(120*dpr))})`;
       hctx.lineWidth=1*dpr; hctx.beginPath(); hctx.moveTo(a.x,a.y); hctx.lineTo(b.x,b.y); hctx.stroke();
     }
   }
@@ -316,8 +309,6 @@ function stepH(){
   requestAnimationFrame(stepH);
 }
 requestAnimationFrame(stepH);
-
-// tabs logic
 const tabs=document.querySelectorAll('.tab');
 const panels={snake:document.getElementById('panel-snake'), memory:document.getElementById('panel-memory'), aim:document.getElementById('panel-aim')};
 tabs.forEach(t=>t.addEventListener('click',()=>{
@@ -328,9 +319,7 @@ tabs.forEach(t=>t.addEventListener('click',()=>{
   if(t.dataset.tab==='snake') resizeSnake();
   if(t.dataset.tab==='aim') resizeAim();
 }));
-
-// Snake — Harness palette
-let snakeRaf, snakeTimer;
+let snakeTimer;
 (() => {
   const canvas=document.getElementById('g-snake');
   const sctx=canvas.getContext('2d');
@@ -371,8 +360,6 @@ let snakeRaf, snakeTimer;
   loadBest(); reset(); resizeSnake(); draw(); loop();
   setInterval(()=>{ if(snakeTimer&&!paused&&!over){ clearInterval(snakeTimer); snakeTimer=setInterval(stepS, tickMs); } }, 500);
 })();
-
-// Memory
 (() => {
   const grid=document.getElementById('mem-grid');
   const scoreEl=document.getElementById('mem-score');
@@ -408,8 +395,6 @@ let snakeRaf, snakeTimer;
   document.getElementById('mem-restart').addEventListener('click', build);
   loadBest(); build();
 })();
-
-// Aim
 (() => {
   const canvas=document.getElementById('g-aim');
   const actx=canvas.getContext('2d');
@@ -432,7 +417,7 @@ let snakeRaf, snakeTimer;
   function draw(){
     actx.clearRect(0,0,canvas.width,canvas.height);
     actx.strokeStyle='rgba(255,255,255,.05)'; actx.lineWidth=1;
-    const step=32*(devicePixelRatio>1?2:1);
+    const step=34*(devicePixelRatio>1?2:1);
     for(let x=0;x<canvas.width;x+=step){ actx.beginPath(); actx.moveTo(x,0); actx.lineTo(x,canvas.height); actx.stroke(); }
     for(let y=0;y<canvas.height;y+=step){ actx.beginPath(); actx.moveTo(0,y); actx.lineTo(canvas.width,y); actx.stroke(); }
     if(!running && score===0 && timeLeft===30){ actx.fillStyle='hsla(0,0%,100%,.6)'; actx.font='14px DM Sans, sans-serif'; actx.textAlign='center'; actx.fillText('点击 开始 30秒，连续命中靶心得分更高', canvas.width/2, canvas.height/2); return; }
