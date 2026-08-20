@@ -47,15 +47,14 @@ a{color:inherit;text-decoration:none}
 .theme-btn:hover{filter:brightness(1.05)}
 .ds-container{width:min(100% - 40px,var(--max));margin:0 auto}
 @media(min-width:768px){.ds-container{width:min(100% - 80px,var(--max))}}
-.hero{position:relative;overflow:hidden;padding:168px 0 96px}
-.hero-bg{position:absolute;inset:0;pointer-events:auto}
-.hero-bg canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:auto}
-.glow{position:absolute;filter:blur(80px)}
+.hero{position:relative;overflow:hidden;padding:168px 0 96px;isolation:isolate}
+.hero-bg{position:absolute;inset:0;pointer-events:none;z-index:0}
+.hero-bg canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:auto;display:block;z-index:1}
+.glow{position:absolute;filter:blur(80px);pointer-events:none;z-index:0}
 .glow-a{left:10%;bottom:-90px;width:520px;height:520px;background:radial-gradient(circle,#1A3870 0%,transparent 70%);opacity:.75}
 .glow-b{left:50%;bottom:-60px;transform:translateX(-50%);width:760px;height:420px;background:radial-gradient(ellipse at center,#2D5F9E 0%,#1A3870 40%,transparent 70%);filter:blur(100px);opacity:.38}
 .glow-c{right:10%;bottom:-80px;width:420px;height:420px;background:radial-gradient(circle,#4A8AC4 0%,transparent 70%);opacity:.14;filter:blur(60px)}
-.hero-inner{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;text-align:center;pointer-events:none}
-.hero-inner .btn, .hero-inner a, .hero-inner button{pointer-events:auto}
+.hero-inner{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;text-align:center}
 .eyebrow{display:inline-flex;align-items:center;gap:8px;padding:5px 12px;border-radius:999px;background:hsla(0,0%,100%,.06);border:1px solid hsla(0,0%,100%,.07);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--desc)}
 .eyebrow i{width:5px;height:5px;border-radius:50%;background:var(--brand);box-shadow:0 0 10px var(--brand);animation:breath 2.6s ease-in-out infinite}
 @keyframes breath{0%,100%{opacity:.6;transform:scale(1)}50%{opacity:1;transform:scale(1.2)}}
@@ -108,7 +107,7 @@ footer{padding:36px 0 40px;color:var(--muted);font-size:11.5px;font-family:"Frag
 </div></header>
 
 <section class="hero">
-  <div class="hero-bg" aria-hidden="true"><canvas id="hero-particles"></canvas><div class="glow glow-a"></div><div class="glow glow-b"></div><div class="glow glow-c"></div><div style="position:absolute;inset:0;background:linear-gradient(180deg,transparent 0%,transparent 62%,var(--bg) 92%)"></div></div>
+  <div class="hero-bg"><canvas id="hero-particles"></canvas><div class="glow glow-a"></div><div class="glow glow-b"></div><div class="glow glow-c"></div></div>
   <div class="ds-container hero-inner">
     <div class="enter"><span class="eyebrow"><i></i> Harness</span></div>
     <h1 class="hero-title display enter2">一切皆<br><em>可交互</em></h1>
@@ -220,19 +219,20 @@ document.getElementById('btn-shuffle').onclick=()=>location.reload();
 const hp=document.getElementById('hero-particles');const hctx=hp.getContext('2d');
 let W,H,dpr;function rh(){const r=hp.getBoundingClientRect();dpr=Math.min(2,devicePixelRatio||1);W=Math.floor(r.width*dpr);H=Math.floor(r.height*dpr);hp.width=W;hp.height=H;}
 function init(){hp.style.width='100%';hp.style.height='100%';rh();}init();addEventListener('resize',rh);
-let pts=Array.from({length:64},()=>({x:Math.random()*900,y:Math.random()*420,vx:(Math.random()-.5)*0.35,vy:(Math.random()-.5)*0.35,r:1+Math.random()*1.2}));
+let pts=Array.from({length:72},()=>({x:Math.random()*900,y:Math.random()*420,vx:(Math.random()-.5)*0.5,vy:(Math.random()-.5)*0.5,r:1.2+Math.random()*1.4}));
 let mouse={x:W/2,y:H/2,active:false,burst:0,down:false};
 function updateMouse(e){
-  const r=hp.getBoundingClientRect();mouse.x=(e.clientX-r.left)*dpr;mouse.y=(e.clientY-r.top)*dpr;mouse.active=true;
+  const r=hp.getBoundingClientRect();mouse.x=Math.max(0,Math.min(W,(e.clientX-r.left)*dpr));mouse.y=Math.max(0,Math.min(H,(e.clientY-r.top)*dpr));mouse.active=true;
 }
-hp.addEventListener('mousemove',updateMouse);
-hp.addEventListener('touchmove',e=>{const t=e.touches[0]; if(!t) return; const r=hp.getBoundingClientRect();mouse.x=(t.clientX-r.left)*dpr;mouse.y=(t.clientY-r.top)*dpr;mouse.active=true;},{passive:true});
-hp.addEventListener('mouseleave',()=>{mouse.active=false;mouse.down=false;});
-hp.addEventListener('touchend',()=>{mouse.active=false;mouse.down=false;});
-hp.addEventListener('mousedown',e=>{updateMouse(e);mouse.down=true;mouse.burst=18;});
-hp.addEventListener('mouseup',()=>mouse.down=false);
-hp.addEventListener('click',()=>{if(!mouse.down) mouse.burst=18;});
-hp.addEventListener('touchstart',e=>{const t=e.touches[0]; if(!t) return; const r=hp.getBoundingClientRect();mouse.x=(t.clientX-r.left)*dpr;mouse.y=(t.clientY-r.top)*dpr;mouse.active=true;mouse.burst=18;},{passive:true});
+const heroEl=document.querySelector('.hero');
+heroEl.addEventListener('mousemove',updateMouse);
+heroEl.addEventListener('touchmove',e=>{const t=e.touches[0]; if(!t) return; const r=hp.getBoundingClientRect();mouse.x=(t.clientX-r.left)*dpr;mouse.y=(t.clientY-r.top)*dpr;mouse.active=true;},{passive:true});
+heroEl.addEventListener('mouseleave',()=>{mouse.active=false;mouse.down=false;});
+heroEl.addEventListener('touchend',()=>{mouse.active=false;mouse.down=false;});
+heroEl.addEventListener('mousedown',e=>{updateMouse(e);mouse.down=true;mouse.burst=20;});
+heroEl.addEventListener('mouseup',()=>mouse.down=false);
+heroEl.addEventListener('click',e=>{updateMouse(e);mouse.burst=22;});
+heroEl.addEventListener('touchstart',e=>{const t=e.touches[0]; if(!t) return; const r=hp.getBoundingClientRect();mouse.x=(t.clientX-r.left)*dpr;mouse.y=(t.clientY-r.top)*dpr;mouse.active=true;mouse.burst=22;},{passive:true});
 function step(){
  hctx.clearRect(0,0,W,H);
  // pointer halo
@@ -248,13 +248,12 @@ function step(){
   if(mouse.active){
     const dx=mouse.x-p.x, dy=mouse.y-p.y, d=Math.hypot(dx,dy)||1;
     if(mouse.down){
-      // hold to repel strongly
-      const f=Math.min(0.14, 520*dpr/(d*d)); p.vx-=dx/d*f; p.vy-=dy/d*f;
+      const f=Math.min(0.16, 620*dpr/(d*d)); p.vx-=dx/d*f; p.vy-=dy/d*f;
     } else {
-      const f=Math.min(0.055, 220*dpr/(d*d)); p.vx+=dx/d*f; p.vy+=dy/d*f;
+      const f=Math.min(0.07, 300*dpr/(d*d)); p.vx+=dx/d*f; p.vy+=dy/d*f;
     }
   }
-  if(mouse.burst>0){const dx=p.x-mouse.x, dy=p.y-mouse.y, d=Math.hypot(dx,dy)||1; const s=mouse.down?0.34:0.32; p.vx+=dx/d*s; p.vy+=dy/d*s;}
+  if(mouse.burst>0){const dx=p.x-mouse.x, dy=p.y-mouse.y, d=Math.hypot(dx,dy)||1; const s=mouse.down?0.42:0.38; p.vx+=dx/d*s; p.vy+=dy/d*s;}
   p.x+=p.vx*dpr*0.55;p.y+=p.vy*dpr*0.55;p.vx*=0.996;p.vy*=0.996;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;
  }
  if(mouse.burst>0)mouse.burst--;
